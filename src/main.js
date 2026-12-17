@@ -67,7 +67,7 @@ if (fog) {
     setTimeout(() => {
         fog.remove();
         document.documentElement.removeAttribute('data-fog');
-    }, 5000);
+    }, 2700);
 }
 
 // ---------- Demos de los productos ----------
@@ -222,7 +222,7 @@ document.querySelectorAll('[data-phone-story]').forEach((screenBox, storyIndex) 
     new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting && !running) {
             running = true;
-            const firstHold = (Number(screens[current].dataset.hold) || 4000) + (fog ? 2200 : 0) + storyIndex * 900;
+            const firstHold = (Number(screens[current].dataset.hold) || 4000) + (fog ? 1000 : 0) + storyIndex * 900;
             timer = setTimeout(next, firstHold);
         } else if (!entry.isIntersecting && running) {
             running = false;
