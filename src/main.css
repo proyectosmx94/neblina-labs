@@ -336,11 +336,6 @@
         to { transform: translate(10vw, 40vh) scale(1.3); opacity: 0; }
     }
 
-    /* Con neblina, la portada entra un poco después: aparece mientras se disipa */
-    html[data-fog] [data-enter] {
-        animation-delay: calc(var(--i, 0) * 90ms + 1700ms);
-    }
-
     @media (prefers-reduced-motion: reduce) {
         .fog {
             display: none;
