@@ -5,27 +5,44 @@
     --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
     /* Marca Neblina Labs (kit del logo) */
-    --color-indigo-night: #1e1b4b;
+    --color-indigo-night: #13113a;
+    --color-indigo-deep: #1e1b4b;
     --color-brand: #312e81;
     --color-brand-bright: #4338ca;
     --color-mist-1: #818cf8;
     --color-mist-2: #a5b4fc;
     --color-mist-3: #c7d2fe;
-    --color-canvas: #f6f6fc;
-    --color-ink: #17153b;
-    --color-muted: #5b5a7a;
-    --color-hairline: #e5e5f2;
+    --color-canvas: #f5f5fa;
+    --color-ink: #15132f;
+    --color-muted: #5d5b78;
+    --color-hairline: #e6e5f0;
 
     /* Productos */
     --color-menu: #f97316;
+    --color-menu-deep: #c2410c;
     --color-sellito: #6d28d9;
     --color-sellito-amber: #f59e0b;
+
+    /* Curvas fuertes: ease-out para entrar y responder, ease-in-out para moverse en pantalla */
+    --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
         -webkit-tap-highlight-color: transparent;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+        font-optical-sizing: auto;
+    }
+
+    :focus-visible {
+        @apply rounded-md outline-2 outline-offset-4 outline-mist-1;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -33,51 +50,201 @@
             scroll-behavior: auto;
         }
     }
-
-    body {
-        @apply bg-canvas font-sans text-ink antialiased;
-    }
-
-    :focus-visible {
-        @apply outline-2 outline-offset-2 outline-mist-1;
-    }
 }
 
 @layer components {
+    /* Botones: responden al presionar, no al soltar */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition duration-150 active:scale-[0.97];
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold tracking-[-0.01em] select-none;
+        transition: transform 160ms var(--ease-out-soft), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+        transition-duration: 120ms;
     }
 
     .btn-light {
-        @apply bg-white text-brand shadow-lg shadow-black/10 hover:bg-mist-3;
+        @apply bg-white text-brand shadow-[0_8px_30px_-8px_rgb(0_0_0/0.45)];
     }
 
-    .btn-ghost-light {
-        @apply text-white ring-1 ring-white/30 hover:bg-white/10;
+    .btn-glass {
+        @apply bg-white/10 text-white ring-1 ring-white/20 ring-inset;
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
     }
 
     .btn-brand {
-        @apply bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand-bright;
+        @apply bg-brand text-white shadow-[0_8px_24px_-8px_rgb(49_46_129/0.6)];
+    }
+
+    /* Hover solo con mouse: en el celular el toque no deja el botón "pegado" */
+    @media (hover: hover) and (pointer: fine) {
+        .btn-light:hover { background-color: var(--color-mist-3); }
+        .btn-glass:hover { background-color: rgb(255 255 255 / 0.16); }
+        .btn-brand:hover { background-color: var(--color-brand-bright); }
+        .lift { transition: transform 240ms var(--ease-out-soft), box-shadow 240ms ease; }
+        .lift:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgb(21 19 47 / 0.25); }
     }
 
     .eyebrow {
-        @apply text-xs font-semibold uppercase tracking-[0.14em];
+        @apply text-[13px] font-semibold tracking-[0.02em];
     }
 
-    .section-title {
-        @apply text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl;
+    /* Tracking según el tamaño: los títulos grandes se cierran, el texto chico no */
+    .display {
+        @apply font-extrabold text-balance;
+        letter-spacing: -0.045em;
+        line-height: 1;
     }
 
-    .card {
-        @apply rounded-3xl bg-white ring-1 ring-hairline;
+    .headline {
+        @apply text-[2rem] leading-[1.08] font-bold text-balance sm:text-5xl;
+        letter-spacing: -0.035em;
     }
 
-    .check-list li {
-        @apply flex gap-3;
+    .lede {
+        @apply text-lg leading-relaxed text-pretty sm:text-xl;
+        letter-spacing: -0.01em;
     }
 
-    .check-list li::before {
+    /* Marco de celular para las capturas reales */
+    .phone {
+        @apply relative rounded-[2.75rem] bg-[#0c0b1d] p-[9px];
+        box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.08) inset,
+            0 40px 80px -24px rgb(10 8 40 / 0.55),
+            0 18px 36px -18px rgb(10 8 40 / 0.45);
+    }
+
+    .phone img {
+        @apply block w-full rounded-[2.2rem];
+        aspect-ratio: 390 / 844;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .phone::before {
         content: "";
-        @apply mt-2 size-1.5 shrink-0 rounded-full bg-current opacity-60;
+        @apply absolute left-1/2 top-[18px] z-10 h-[22px] w-[30%] -translate-x-1/2 rounded-full bg-[#0c0b1d];
+    }
+
+    .tick-list li {
+        @apply flex items-start gap-3;
+    }
+
+    .tick-list svg {
+        @apply mt-0.5 size-5 shrink-0;
+    }
+
+    /* Menú superior translúcido: el contenido pasa por debajo */
+    .site-nav {
+        transition: background-color 240ms ease, box-shadow 240ms ease, color 240ms ease;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        background-color: rgb(19 17 58 / 0.55);
+    }
+
+    .site-nav[data-light] {
+        background-color: rgb(255 255 255 / 0.72);
+        box-shadow: 0 1px 0 rgb(21 19 47 / 0.06);
+    }
+
+    /* Portada: entra escalonada una sola vez al cargar (70 ms entre elementos) */
+    [data-enter] {
+        animation: enter 800ms var(--ease-out-soft) both;
+        animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+    }
+
+    [data-enter="phone"] {
+        animation-name: enter-phone;
+        animation-duration: 1100ms;
+    }
+
+    /* Aparición al bajar: sube poco y se asienta, sin rebote */
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 800ms var(--ease-out-soft), transform 800ms var(--ease-out-soft);
+        transition-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    [data-reveal][data-shown] {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Capturas de producto: se descubren de abajo hacia arriba */
+    [data-reveal="clip"] {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 0 100% 0 round 2.75rem);
+        transition: clip-path 1100ms var(--ease-in-out-strong);
+    }
+
+    [data-reveal="clip"][data-shown] {
+        clip-path: inset(0 0 0 0 round 2.75rem);
+    }
+
+    /* Inclinación de los celulares siguiendo el mouse (solo escritorio, lo mueve main.js) */
+    .tilt {
+        transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    @keyframes enter {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes enter-phone {
+        from { opacity: 0; transform: translateY(48px) scale(0.96); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-enter],
+        [data-enter="phone"] {
+            animation: fade 300ms ease both;
+        }
+
+        [data-reveal] {
+            transform: none;
+            transition: opacity 300ms ease;
+        }
+
+        [data-reveal="clip"] {
+            clip-path: none;
+            transition: none;
+        }
+
+        .btn:active {
+            transform: none;
+        }
+
+        .tilt {
+            transform: none;
+        }
+    }
+
+    @keyframes fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        .site-nav {
+            background-color: var(--color-indigo-deep);
+        }
+
+        .site-nav[data-light] {
+            background-color: white;
+        }
+
+        .btn-glass {
+            @apply bg-brand;
+            backdrop-filter: none;
+        }
     }
 }

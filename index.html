@@ -6,7 +6,7 @@
     <title>Neblina Labs · Software para negocios locales en Xalapa</title>
     <meta name="description" content="Estudio de software en Xalapa, Veracruz. Menú digital con QR, tarjeta de lealtad digital, páginas web para negocios y sistemas a la medida.">
     <link rel="canonical" href="https://neblinalabs.mx/">
-    <meta name="theme-color" content="#1e1b4b">
+    <meta name="theme-color" content="#13113a">
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,167 +38,248 @@
     }
     </script>
 
+    <link rel="preload" as="image" href="/img/demo-menu-qr.webp" type="image/webp">
     <link rel="stylesheet" href="/src/main.css">
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-brand">Saltar al contenido</a>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-brand">Saltar al contenido</a>
 
-    <!-- Portada -->
-    <header class="relative isolate overflow-hidden bg-indigo-night text-white">
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,#4338ca_0%,#312e81_42%,#1e1b4b_100%)]"></div>
-        <!-- Ondas de neblina, como en el logo -->
-        <svg aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-[60%] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
-            <path d="M0 120 C 240 60, 480 180, 720 120 S 1200 60, 1440 120" stroke="#818cf8" stroke-opacity=".22" stroke-width="34" stroke-linecap="round"/>
-            <path d="M0 230 C 260 170, 520 290, 760 230 S 1220 170, 1440 230" stroke="#a5b4fc" stroke-opacity=".14" stroke-width="30" stroke-linecap="round"/>
-            <path d="M0 330 C 220 280, 500 380, 740 330 S 1200 280, 1440 330" stroke="#c7d2fe" stroke-opacity=".09" stroke-width="26" stroke-linecap="round"/>
-        </svg>
-
-        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8" aria-label="Principal">
-            <a href="/" class="shrink-0" aria-label="Neblina Labs, inicio">
-                <img src="/img/neblina-labs-horizontal-blanco.svg" alt="Neblina Labs" width="164" height="40" class="h-9 w-auto sm:h-10">
+    <!-- Menú superior translúcido -->
+    <header class="site-nav group fixed inset-x-0 top-0 z-50" data-nav>
+        <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="Principal">
+            <a href="#" class="relative shrink-0" aria-label="Neblina Labs, inicio">
+                <img src="/img/neblina-labs-horizontal-blanco.svg" alt="Neblina Labs" width="144" height="35" class="h-8 w-auto transition-opacity duration-200 group-data-light:opacity-0">
+                <img src="/img/neblina-labs-horizontal-color.svg" alt="" width="144" height="35" class="absolute inset-0 h-8 w-auto opacity-0 transition-opacity duration-200 group-data-light:opacity-100">
             </a>
-            <div class="hidden items-center gap-7 text-[15px] font-medium text-white/80 md:flex">
-                <a href="#productos" class="hover:text-white">Productos</a>
-                <a href="#servicios" class="hover:text-white">Servicios</a>
-                <a href="#como-trabajamos" class="hover:text-white">Cómo trabajamos</a>
+            <div class="hidden items-center gap-8 text-sm font-medium text-white/75 transition-colors duration-200 group-data-light:text-muted md:flex">
+                <a href="#productos" class="hover:text-white group-data-light:hover:text-ink">Productos</a>
+                <a href="#servicios" class="hover:text-white group-data-light:hover:text-ink">Servicios</a>
+                <a href="#como-trabajamos" class="hover:text-white group-data-light:hover:text-ink">Cómo trabajamos</a>
             </div>
-            <a href="#contacto" class="btn btn-ghost-light px-4 py-2 text-sm">Contacto</a>
+            <a href="#contacto" class="btn min-h-10 bg-white px-4 text-sm text-brand group-data-light:bg-brand group-data-light:text-white">Contáctanos</a>
         </nav>
-
-        <div class="mx-auto max-w-6xl px-5 pb-28 pt-16 text-center sm:px-8 sm:pb-36 sm:pt-24">
-            <p class="eyebrow text-mist-2">Estudio de software · Xalapa, Veracruz</p>
-            <h1 class="mx-auto mt-5 max-w-4xl text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-balance sm:text-7xl">
-                Software para negocios locales
-            </h1>
-            <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl">
-                Herramientas sencillas para que tu negocio venda más y trabaje menos: menús digitales, tarjetas de lealtad, páginas web y sistemas hechos a tu medida.
-            </p>
-            <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href="https://wa.me/522288303336?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Neblina%20Labs%20y%20quiero%20platicar%20sobre%20mi%20negocio." class="btn btn-light w-full sm:w-auto" data-whatsapp>
-                    <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.69 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.36-11.35a11.3 11.3 0 0 0-3.33-8.03"/></svg>
-                    Platiquemos por WhatsApp
-                </a>
-                <a href="#productos" class="btn btn-ghost-light w-full sm:w-auto">Ver productos</a>
-            </div>
-        </div>
     </header>
 
+    <!-- Portada -->
+    <section class="relative isolate overflow-hidden bg-indigo-night pt-16 text-white" data-hero aria-labelledby="hero-titulo">
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_70%_20%,#4338ca_0%,transparent_70%),radial-gradient(60%_60%_at_10%_90%,#312e81_0%,transparent_70%)]"></div>
+        <!-- Ondas de neblina, como en el logo -->
+        <svg aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-[55%] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
+            <path d="M-20 140 C 240 70, 480 200, 720 140 S 1200 70, 1460 140" stroke="#818cf8" stroke-opacity=".18" stroke-width="40" stroke-linecap="round"/>
+            <path d="M-20 250 C 260 180, 520 310, 760 250 S 1220 180, 1460 250" stroke="#a5b4fc" stroke-opacity=".11" stroke-width="34" stroke-linecap="round"/>
+            <path d="M-20 350 C 220 290, 500 400, 740 350 S 1200 290, 1460 350" stroke="#c7d2fe" stroke-opacity=".07" stroke-width="30" stroke-linecap="round"/>
+        </svg>
+
+        <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-0 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-20">
+            <div class="text-center lg:pb-28 lg:text-left">
+                <p class="eyebrow inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-mist-3 ring-1 ring-white/12 ring-inset" data-enter style="--i:0">
+                    <span class="size-1.5 rounded-full bg-mist-1" aria-hidden="true"></span>
+                    Estudio de software en Xalapa, Veracruz
+                </p>
+                <h1 id="hero-titulo" class="display mt-6 text-[3rem] sm:text-7xl lg:text-[5.25rem]" data-enter style="--i:1">
+                    Software para negocios <span class="bg-gradient-to-r from-mist-2 via-mist-3 to-white bg-clip-text text-transparent">locales</span>
+                </h1>
+                <p class="lede mx-auto mt-6 max-w-xl text-white/70 lg:mx-0" data-enter style="--i:2">
+                    Herramientas sencillas para que tu negocio venda más y trabaje menos: menús digitales, tarjetas de lealtad, páginas web y sistemas hechos a tu medida.
+                </p>
+                <div class="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start" data-enter style="--i:3">
+                    <a href="https://wa.me/522288303336?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Neblina%20Labs%20y%20quiero%20platicar%20sobre%20mi%20negocio." class="btn btn-light w-full sm:w-auto">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.69 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.36-11.35a11.3 11.3 0 0 0-3.33-8.03"/></svg>
+                        Platiquemos por WhatsApp
+                    </a>
+                    <a href="#productos" class="btn btn-glass w-full sm:w-auto">Ver productos</a>
+                </div>
+            </div>
+
+            <!-- Los dos productos, en celular -->
+            <div class="tilt relative mx-auto h-[400px] w-full max-w-[430px] sm:h-[520px] lg:h-[600px]" data-tilt-stage aria-label="El Menú QR y El Sellito en un celular" role="img">
+                <div class="absolute left-0 top-10 w-[54%] -rotate-[5deg] sm:top-12" data-enter="phone" style="--i:3">
+                    <div class="phone"><img src="/img/demo-menu-qr.webp" alt="" width="390" height="844"></div>
+                </div>
+                <div class="absolute right-0 top-0 w-[56%] rotate-[4deg]" data-enter="phone" style="--i:5">
+                    <div class="phone"><img src="/img/demo-el-sellito.webp" alt="" width="390" height="844"></div>
+                </div>
+                <div aria-hidden="true" class="absolute inset-x-[10%] bottom-6 -z-10 h-24 rounded-full bg-mist-1/40 blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
     <main id="contenido">
+        <!-- Lo que nos distingue -->
+        <section aria-label="Por qué Neblina Labs" class="border-b border-hairline bg-white">
+            <ul class="mx-auto grid max-w-6xl gap-px overflow-hidden px-5 py-8 text-sm sm:grid-cols-3 sm:px-8">
+                <li class="flex items-center justify-center gap-3 py-2 text-muted" data-reveal style="--i:0">
+                    <svg class="size-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+                    <span><strong class="font-semibold text-ink">Hecho en Xalapa</strong>, para negocios de todo México</span>
+                </li>
+                <li class="flex items-center justify-center gap-3 py-2 text-muted" data-reveal style="--i:1">
+                    <svg class="size-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg>
+                    <span><strong class="font-semibold text-ink">Te atiende una persona</strong> por WhatsApp</span>
+                </li>
+                <li class="flex items-center justify-center gap-3 py-2 text-muted" data-reveal style="--i:2">
+                    <svg class="size-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg>
+                    <span><strong class="font-semibold text-ink">30 días gratis</strong> en cada producto</span>
+                </li>
+            </ul>
+        </section>
+
         <!-- Productos -->
-        <section id="productos" class="scroll-mt-6 px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="productos-titulo">
+        <section id="productos" class="px-5 py-24 sm:px-8 sm:py-32" aria-labelledby="productos-titulo">
             <div class="mx-auto max-w-6xl">
-                <div class="max-w-2xl">
+                <div class="mx-auto max-w-2xl text-center" data-reveal>
                     <p class="eyebrow text-brand">Productos</p>
-                    <h2 id="productos-titulo" class="section-title mt-3">Listos para usar hoy, con 30 días gratis</h2>
-                    <p class="mt-4 text-lg text-muted text-pretty">Los creamos para negocios como el tuyo. Te ayudamos a dejarlos listos y no necesitas tarjeta para probarlos.</p>
+                    <h2 id="productos-titulo" class="headline mt-3">Listos para usar hoy</h2>
+                    <p class="lede mt-5 text-muted">Los creamos para negocios como el tuyo. Te ayudamos a dejarlos listos y no necesitas tarjeta para probarlos.</p>
                 </div>
 
-                <div class="mt-12 grid gap-6 lg:grid-cols-2">
-                    <!-- El Menú QR -->
-                    <article class="card flex flex-col p-7 sm:p-9">
-                        <div class="flex items-center gap-4">
-                            <img src="/img/el-menu-qr.svg" alt="" width="64" height="64" class="size-16 rounded-2xl shadow-lg shadow-menu/25">
-                            <div>
-                                <h3 class="text-2xl font-bold tracking-tight">El Menú QR</h3>
-                                <p class="text-muted">Tu menú digital con código QR</p>
-                            </div>
-                        </div>
-                        <ul class="check-list mt-7 space-y-3 text-[15px] text-ink/85">
-                            <li>Tu menú con fotos, precios y promociones, siempre al día desde tu celular.</li>
-                            <li>Tus clientes piden por WhatsApp directo desde el menú.</li>
-                            <li>Código QR listo para imprimir en tus mesas y tu mostrador.</li>
+                <!-- El Menú QR -->
+                <article class="mt-16 grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white p-7 ring-1 ring-hairline sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16" aria-labelledby="menu-titulo">
+                    <div data-reveal>
+                        <img src="/img/el-menu-qr.svg" alt="" width="56" height="56" class="size-14 rounded-2xl shadow-lg shadow-menu/30">
+                        <p class="eyebrow mt-6 text-menu-deep">El Menú QR · para restaurantes</p>
+                        <h3 id="menu-titulo" class="mt-2 text-3xl font-bold leading-tight tracking-[-0.03em] text-balance sm:text-4xl">Tu menú en el celular de cada mesa</h3>
+                        <ul class="tick-list mt-7 space-y-4 text-[15px] leading-relaxed text-ink/85">
+                            <li data-reveal style="--i:1"><svg viewBox="0 0 20 20" fill="currentColor" class="text-menu" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Fotos, precios y promociones, siempre al día desde tu celular.</li>
+                            <li data-reveal style="--i:2"><svg viewBox="0 0 20 20" fill="currentColor" class="text-menu" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Tus clientes piden por WhatsApp directo desde el menú.</li>
+                            <li data-reveal style="--i:3"><svg viewBox="0 0 20 20" fill="currentColor" class="text-menu" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Código QR listo para imprimir en tus mesas y tu mostrador.</li>
                         </ul>
-                        <p class="mt-7 text-sm text-muted"><strong class="text-2xl font-bold tracking-tight text-ink">$200</strong> al mes · 30 días gratis</p>
-                        <div class="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-6">
-                            <a href="https://elmenuqr.mx/menu/demo" class="btn bg-menu px-5 py-2.5 text-white hover:brightness-110">Ver un menú de ejemplo</a>
-                            <a href="https://elmenuqr.mx" class="btn px-4 py-2.5 text-menu ring-1 ring-menu/30 hover:bg-menu/5">elmenuqr.mx →</a>
+                        <p class="mt-8 flex items-baseline gap-2"><span class="text-4xl font-bold tracking-[-0.04em]">$200</span><span class="text-muted">al mes · 30 días gratis</span></p>
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <a href="https://elmenuqr.mx/menu/demo" class="btn bg-menu text-white shadow-[0_8px_24px_-8px_rgb(249_115_22/0.7)]">Ver un menú de ejemplo</a>
+                            <a href="https://elmenuqr.mx" class="btn text-menu-deep ring-1 ring-menu/30 ring-inset">elmenuqr.mx</a>
                         </div>
-                    </article>
+                    </div>
+                    <div class="relative isolate flex justify-center rounded-[2rem] bg-gradient-to-br from-orange-50 via-orange-100 to-amber-50 px-8 pt-10 sm:px-16">
+                        <div class="w-full max-w-[280px] translate-y-6" data-reveal="clip">
+                            <div class="phone"><img src="/img/demo-menu-qr.webp" alt="Menú digital de ejemplo de El Menú QR" width="390" height="844" loading="lazy"></div>
+                        </div>
+                    </div>
+                </article>
 
-                    <!-- El Sellito -->
-                    <article class="card flex flex-col p-7 sm:p-9">
-                        <div class="flex items-center gap-4">
-                            <img src="/img/el-sellito.svg" alt="" width="64" height="64" class="size-16 rounded-2xl shadow-lg shadow-sellito/25">
-                            <div>
-                                <h3 class="text-2xl font-bold tracking-tight">El Sellito</h3>
-                                <p class="text-muted">Tarjeta de lealtad digital</p>
-                            </div>
+                <!-- El Sellito -->
+                <article class="mt-8 grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white p-7 ring-1 ring-hairline sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16" aria-labelledby="sellito-titulo">
+                    <div class="relative isolate order-last flex justify-center rounded-[2rem] bg-gradient-to-br from-violet-50 via-violet-100 to-amber-50 px-8 pt-10 sm:px-16 lg:order-first">
+                        <div class="w-full max-w-[280px] translate-y-6" data-reveal="clip">
+                            <div class="phone"><img src="/img/demo-el-sellito.webp" alt="Tarjeta de lealtad de ejemplo de El Sellito" width="390" height="844" loading="lazy"></div>
                         </div>
-                        <ul class="check-list mt-7 space-y-3 text-[15px] text-ink/85">
-                            <li>Tus clientes juntan sellos en su celular, sin descargar ninguna app.</li>
-                            <li>Agenda de citas en línea, con anticipo si lo necesitas.</li>
-                            <li>Ve quién regresa, quién dejó de venir y escríbele por WhatsApp.</li>
+                    </div>
+                    <div data-reveal>
+                        <img src="/img/el-sellito.svg" alt="" width="56" height="56" class="size-14 rounded-2xl shadow-lg shadow-sellito/30">
+                        <p class="eyebrow mt-6 text-sellito">El Sellito · para salones, barberías y cafeterías</p>
+                        <h3 id="sellito-titulo" class="mt-2 text-3xl font-bold leading-tight tracking-[-0.03em] text-balance sm:text-4xl">Clientes que regresan, sin tarjetas de papel</h3>
+                        <ul class="tick-list mt-7 space-y-4 text-[15px] leading-relaxed text-ink/85">
+                            <li data-reveal style="--i:1"><svg viewBox="0 0 20 20" fill="currentColor" class="text-sellito" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Tus clientes juntan sellos en su celular, sin descargar ninguna app.</li>
+                            <li data-reveal style="--i:2"><svg viewBox="0 0 20 20" fill="currentColor" class="text-sellito" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Agenda de citas en línea, con anticipo si lo necesitas.</li>
+                            <li data-reveal style="--i:3"><svg viewBox="0 0 20 20" fill="currentColor" class="text-sellito" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Ve quién regresa, quién dejó de venir y escríbele por WhatsApp.</li>
                         </ul>
-                        <p class="mt-7 text-sm text-muted"><strong class="text-2xl font-bold tracking-tight text-ink">$100</strong> al mes · 30 días gratis</p>
-                        <div class="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-6">
-                            <a href="https://elsellito.mx/s/maison-belle" class="btn bg-sellito px-5 py-2.5 text-white hover:brightness-110">Ver una tarjeta de ejemplo</a>
-                            <a href="https://elsellito.mx" class="btn px-4 py-2.5 text-sellito ring-1 ring-sellito/30 hover:bg-sellito/5">elsellito.mx →</a>
+                        <p class="mt-8 flex items-baseline gap-2"><span class="text-4xl font-bold tracking-[-0.04em]">$100</span><span class="text-muted">al mes · 30 días gratis</span></p>
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <a href="https://elsellito.mx/s/maison-belle" class="btn bg-sellito text-white shadow-[0_8px_24px_-8px_rgb(109_40_217/0.7)]">Ver una tarjeta de ejemplo</a>
+                            <a href="https://elsellito.mx" class="btn text-sellito ring-1 ring-sellito/30 ring-inset">elsellito.mx</a>
                         </div>
-                    </article>
-                </div>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Servicios -->
-        <section id="servicios" class="scroll-mt-6 bg-white px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="servicios-titulo">
+        <section id="servicios" class="bg-white px-5 py-24 sm:px-8 sm:py-32" aria-labelledby="servicios-titulo">
             <div class="mx-auto max-w-6xl">
-                <div class="max-w-2xl">
+                <div class="mx-auto max-w-2xl text-center" data-reveal>
                     <p class="eyebrow text-brand">Servicios</p>
-                    <h2 id="servicios-titulo" class="section-title mt-3">¿Necesitas algo hecho a tu medida?</h2>
-                    <p class="mt-4 text-lg text-muted text-pretty">También hacemos proyectos para tu negocio, desde una página web hasta el sistema que hoy llevas en libretas y hojas de Excel.</p>
+                    <h2 id="servicios-titulo" class="headline mt-3">¿Necesitas algo hecho a tu medida?</h2>
+                    <p class="lede mt-5 text-muted">Desde la página web de tu negocio hasta el sistema que hoy llevas en libretas y hojas de Excel.</p>
                 </div>
 
-                <div class="mt-12 grid gap-6 lg:grid-cols-2">
-                    <article class="rounded-3xl bg-canvas p-7 ring-1 ring-hairline sm:p-9">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white" aria-hidden="true">
-                            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.5-2.5 3.5-5.5 3.5-9S14.5 5.5 12 3m0 18c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3M3.5 9h17M3.5 15h17"/></svg>
-                        </span>
-                        <h3 class="mt-6 text-2xl font-bold tracking-tight">Páginas web para negocios</h3>
-                        <p class="mt-3 text-[15px] leading-relaxed text-muted">Una página rápida con tus servicios, fotos y horarios, pensada para que te encuentren en Google cuando buscan lo que vendes en tu ciudad.</p>
-                        <ul class="check-list mt-6 space-y-3 text-[15px] text-ink/85">
-                            <li>Diseñada primero para celular.</li>
-                            <li>Botón de WhatsApp, mapa y cómo llegar.</li>
-                            <li>Lista para Google: títulos, descripción y ficha de tu negocio.</li>
-                        </ul>
+                <div class="mt-16 grid gap-6 lg:grid-cols-2">
+                    <!-- Páginas web -->
+                    <article class="lift flex flex-col overflow-hidden rounded-[2rem] bg-canvas ring-1 ring-hairline" data-reveal style="--i:0">
+                        <div class="p-8 sm:p-10">
+                            <h3 class="text-2xl font-bold tracking-[-0.025em]">Páginas web para negocios</h3>
+                            <p class="mt-3 text-[15px] leading-relaxed text-muted">Una página rápida con tus servicios, fotos y horarios, pensada para que te encuentren en Google cuando buscan lo que vendes en tu ciudad.</p>
+                            <ul class="tick-list mt-6 space-y-3 text-[15px] text-ink/85">
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-brand" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Diseñada primero para celular.</li>
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-brand" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Botón de WhatsApp, mapa y cómo llegar.</li>
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-brand" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Lista para Google: títulos, descripción y ficha de tu negocio.</li>
+                            </ul>
+                        </div>
+                        <!-- Ilustración: una página de negocio en un navegador -->
+                        <div aria-hidden="true" class="mt-auto px-8 sm:px-10">
+                            <div class="translate-y-3 rounded-t-2xl bg-white shadow-[0_-12px_40px_-20px_rgb(21_19_47/0.35)] ring-1 ring-hairline">
+                                <div class="flex items-center gap-1.5 border-b border-hairline px-4 py-3">
+                                    <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+                                    <span class="ml-3 h-5 flex-1 rounded-full bg-canvas px-3 text-[11px] leading-5 text-muted">tunegocio.mx</span>
+                                </div>
+                                <div class="grid grid-cols-[1.3fr_1fr] gap-4 p-5">
+                                    <div class="space-y-2.5">
+                                        <div class="h-3 w-3/4 rounded-full bg-ink/80"></div>
+                                        <div class="h-2 w-full rounded-full bg-ink/10"></div>
+                                        <div class="h-2 w-5/6 rounded-full bg-ink/10"></div>
+                                        <div class="mt-4 inline-flex h-7 items-center gap-1.5 rounded-full bg-[#25d366] px-3 text-[11px] font-semibold text-white">WhatsApp</div>
+                                    </div>
+                                    <div class="rounded-xl bg-[linear-gradient(135deg,#c7d2fe,#e0e7ff_40%,#fde68a)]"></div>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="rounded-3xl bg-canvas p-7 ring-1 ring-hairline sm:p-9">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white" aria-hidden="true">
-                            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7 4 12l4 5m8-10 4 5-4 5M13.5 4.5l-3 15"/></svg>
-                        </span>
-                        <h3 class="mt-6 text-2xl font-bold tracking-tight">Desarrollo a la medida</h3>
-                        <p class="mt-3 text-[15px] leading-relaxed text-muted">Sistemas para lo que tu negocio todavía hace a mano: citas, pedidos, inventarios, cotizaciones o reportes.</p>
-                        <ul class="check-list mt-6 space-y-3 text-[15px] text-ink/85">
-                            <li>Un panel web para ti y tu equipo, desde cualquier dispositivo.</li>
-                            <li>Conectado con las herramientas que ya usas.</li>
-                            <li>Te acompañamos después de la entrega.</li>
-                        </ul>
+                    <!-- Desarrollo a la medida -->
+                    <article class="lift flex flex-col overflow-hidden rounded-[2rem] bg-indigo-deep text-white" data-reveal style="--i:1">
+                        <div class="p-8 sm:p-10">
+                            <h3 class="text-2xl font-bold tracking-[-0.025em]">Desarrollo a la medida</h3>
+                            <p class="mt-3 text-[15px] leading-relaxed text-white/70">Sistemas para lo que tu negocio todavía hace a mano: citas, pedidos, inventarios, cotizaciones o reportes.</p>
+                            <ul class="tick-list mt-6 space-y-3 text-[15px] text-white/85">
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-mist-2" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Un panel web para ti y tu equipo, desde cualquier dispositivo.</li>
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-mist-2" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Conectado con las herramientas que ya usas.</li>
+                                <li><svg viewBox="0 0 20 20" fill="currentColor" class="text-mist-2" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>Te acompañamos después de la entrega.</li>
+                            </ul>
+                        </div>
+                        <!-- Ilustración: un panel con indicadores -->
+                        <div aria-hidden="true" class="mt-auto px-8 sm:px-10">
+                            <div class="translate-y-3 rounded-t-2xl bg-white/6 p-5 ring-1 ring-white/10">
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="rounded-xl bg-white/8 p-3"><div class="h-2 w-10 rounded-full bg-white/30"></div><div class="mt-3 h-4 w-12 rounded-full bg-mist-2"></div></div>
+                                    <div class="rounded-xl bg-white/8 p-3"><div class="h-2 w-8 rounded-full bg-white/30"></div><div class="mt-3 h-4 w-10 rounded-full bg-mist-3"></div></div>
+                                    <div class="rounded-xl bg-white/8 p-3"><div class="h-2 w-12 rounded-full bg-white/30"></div><div class="mt-3 h-4 w-8 rounded-full bg-mist-1"></div></div>
+                                </div>
+                                <div class="mt-4 flex h-20 items-end gap-2">
+                                    <span class="flex-1 rounded-t-md bg-mist-1/50" style="height:35%"></span>
+                                    <span class="flex-1 rounded-t-md bg-mist-1/50" style="height:55%"></span>
+                                    <span class="flex-1 rounded-t-md bg-mist-1/50" style="height:45%"></span>
+                                    <span class="flex-1 rounded-t-md bg-mist-1/50" style="height:70%"></span>
+                                    <span class="flex-1 rounded-t-md bg-mist-1/50" style="height:60%"></span>
+                                    <span class="flex-1 rounded-t-md bg-mist-2" style="height:90%"></span>
+                                </div>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- Cómo trabajamos -->
-        <section id="como-trabajamos" class="scroll-mt-6 px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="proceso-titulo">
+        <section id="como-trabajamos" class="px-5 py-24 sm:px-8 sm:py-32" aria-labelledby="proceso-titulo">
             <div class="mx-auto max-w-6xl">
-                <div class="max-w-2xl">
+                <div class="mx-auto max-w-2xl text-center" data-reveal>
                     <p class="eyebrow text-brand">Cómo trabajamos</p>
-                    <h2 id="proceso-titulo" class="section-title mt-3">Claro desde el principio</h2>
+                    <h2 id="proceso-titulo" class="headline mt-3">Claro desde el principio</h2>
                 </div>
-                <ol class="mt-12 grid gap-6 md:grid-cols-3">
-                    <li class="card p-7">
-                        <span class="text-sm font-bold tabular-nums text-mist-1">01</span>
-                        <h3 class="mt-3 text-lg font-bold tracking-tight">Platicamos</h3>
+                <ol class="relative mt-16 grid gap-6 md:grid-cols-3">
+                    <li aria-hidden="true" class="pointer-events-none absolute inset-x-[16%] top-7 hidden h-px bg-gradient-to-r from-transparent via-mist-1/50 to-transparent md:block"></li>
+                    <li class="relative rounded-[1.75rem] bg-white p-8 ring-1 ring-hairline" data-reveal style="--i:0">
+                        <span class="grid size-14 place-items-center rounded-2xl bg-brand text-lg font-bold text-white tabular-nums shadow-lg shadow-brand/25">1</span>
+                        <h3 class="mt-6 text-xl font-bold tracking-[-0.02em]">Platicamos</h3>
                         <p class="mt-2 text-[15px] leading-relaxed text-muted">Nos cuentas cómo funciona tu negocio y qué te quita tiempo. La primera plática no tiene costo.</p>
                     </li>
-                    <li class="card p-7">
-                        <span class="text-sm font-bold tabular-nums text-mist-1">02</span>
-                        <h3 class="mt-3 text-lg font-bold tracking-tight">Te mandamos una propuesta</h3>
+                    <li class="relative rounded-[1.75rem] bg-white p-8 ring-1 ring-hairline" data-reveal style="--i:1">
+                        <span class="grid size-14 place-items-center rounded-2xl bg-brand text-lg font-bold text-white tabular-nums shadow-lg shadow-brand/25">2</span>
+                        <h3 class="mt-6 text-xl font-bold tracking-[-0.02em]">Te mandamos una propuesta</h3>
                         <p class="mt-2 text-[15px] leading-relaxed text-muted">Por escrito: qué vamos a hacer, cuánto cuesta y cuándo queda, antes de empezar.</p>
                     </li>
-                    <li class="card p-7">
-                        <span class="text-sm font-bold tabular-nums text-mist-1">03</span>
-                        <h3 class="mt-3 text-lg font-bold tracking-tight">Lo ves funcionando</h3>
+                    <li class="relative rounded-[1.75rem] bg-white p-8 ring-1 ring-hairline" data-reveal style="--i:2">
+                        <span class="grid size-14 place-items-center rounded-2xl bg-brand text-lg font-bold text-white tabular-nums shadow-lg shadow-brand/25">3</span>
+                        <h3 class="mt-6 text-xl font-bold tracking-[-0.02em]">Lo ves funcionando</h3>
                         <p class="mt-2 text-[15px] leading-relaxed text-muted">Te enseñamos avances, lo ajustamos contigo y te acompañamos cuando ya está en uso.</p>
                     </li>
                 </ol>
@@ -206,40 +287,40 @@
         </section>
 
         <!-- Contacto -->
-        <section id="contacto" class="scroll-mt-6 px-5 pb-20 sm:px-8 sm:pb-28" aria-labelledby="contacto-titulo">
-            <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand px-6 py-14 text-center text-white sm:px-12 sm:py-20">
-                <svg aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none">
-                    <path d="M0 300 C 220 240, 460 360, 700 300 S 1060 240, 1200 290" stroke="#818cf8" stroke-opacity=".25" stroke-width="30" stroke-linecap="round"/>
-                    <path d="M0 370 C 260 320, 520 420, 760 370 S 1080 320, 1200 360" stroke="#c7d2fe" stroke-opacity=".12" stroke-width="26" stroke-linecap="round"/>
+        <section id="contacto" class="px-5 pb-24 sm:px-8 sm:pb-32" aria-labelledby="contacto-titulo">
+            <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-indigo-night px-6 py-16 text-center text-white sm:px-12 sm:py-24" data-reveal>
+                <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_0%,#4338ca_0%,transparent_70%)]"></div>
+                <svg aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-1/2 w-full" viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none">
+                    <path d="M-20 160 C 220 100, 460 220, 700 160 S 1060 100, 1220 150" stroke="#818cf8" stroke-opacity=".2" stroke-width="34" stroke-linecap="round"/>
+                    <path d="M-20 250 C 260 200, 520 300, 760 250 S 1080 200, 1220 240" stroke="#c7d2fe" stroke-opacity=".1" stroke-width="28" stroke-linecap="round"/>
                 </svg>
-                <h2 id="contacto-titulo" class="section-title mx-auto max-w-2xl">Cuéntanos qué necesita tu negocio</h2>
-                <p class="mx-auto mt-4 max-w-xl text-lg text-white/75 text-pretty">Estamos en Xalapa y trabajamos con negocios de todo México.</p>
-                <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <img src="/img/neblina-labs-icono-color.svg" alt="" width="64" height="64" class="mx-auto size-16 rounded-2xl bg-white p-2.5 shadow-xl shadow-black/20">
+                <h2 id="contacto-titulo" class="headline mx-auto mt-8 max-w-2xl">Cuéntanos qué necesita tu negocio</h2>
+                <p class="lede mx-auto mt-5 max-w-xl text-white/70">Estamos en Xalapa y trabajamos con negocios de todo México. La primera plática no tiene costo.</p>
+                <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <a href="https://wa.me/522288303336?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Neblina%20Labs%20y%20quiero%20platicar%20sobre%20mi%20negocio." class="btn btn-light w-full sm:w-auto">WhatsApp 228 830 3336</a>
-                    <a href="mailto:hola@neblinalabs.mx" class="btn btn-ghost-light w-full sm:w-auto">hola@neblinalabs.mx</a>
+                    <a href="mailto:hola@neblinalabs.mx" class="btn btn-glass w-full sm:w-auto">hola@neblinalabs.mx</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-hairline bg-white px-5 py-10 sm:px-8">
-        <div class="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer class="border-t border-hairline bg-white px-5 py-12 sm:px-8">
+        <div class="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
             <div>
                 <img src="/img/neblina-labs-horizontal-color.svg" alt="Neblina Labs" width="148" height="36" class="h-8 w-auto">
-                <p class="mt-2 text-sm text-muted">Hecho en Xalapa, Veracruz.</p>
+                <p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">Software para negocios locales. Hecho en Xalapa, Veracruz.</p>
             </div>
-            <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Pie de página">
-                <a href="https://elmenuqr.mx" class="hover:text-ink">El Menú QR</a>
-                <a href="https://elsellito.mx" class="hover:text-ink">El Sellito</a>
-                <a href="#servicios" class="hover:text-ink">Servicios</a>
-                <a href="mailto:hola@neblinalabs.mx" class="hover:text-ink">hola@neblinalabs.mx</a>
-            </nav>
+            <div class="grid grid-cols-2 gap-x-14 gap-y-2 text-sm">
+                <p class="font-semibold text-ink">Productos</p>
+                <p class="font-semibold text-ink">Contacto</p>
+                <a href="https://elmenuqr.mx" class="text-muted hover:text-ink">El Menú QR</a>
+                <a href="https://wa.me/522288303336" class="text-muted hover:text-ink">WhatsApp</a>
+                <a href="https://elsellito.mx" class="text-muted hover:text-ink">El Sellito</a>
+                <a href="mailto:hola@neblinalabs.mx" class="text-muted hover:text-ink">Correo</a>
+            </div>
         </div>
-        <p class="mx-auto mt-8 max-w-6xl text-xs text-muted">© <span data-year>2026</span> Neblina Labs</p>
+        <p class="mx-auto mt-10 max-w-6xl border-t border-hairline pt-6 text-xs text-muted">© <span data-year>2026</span> Neblina Labs</p>
     </footer>
-
-    <script type="module">
-        document.querySelector('[data-year]').textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>
