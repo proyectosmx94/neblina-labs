@@ -117,7 +117,7 @@
             0 18px 36px -18px rgb(10 8 40 / 0.45);
     }
 
-    .phone img {
+    .phone > img {
         @apply block w-full rounded-[2.2rem];
         aspect-ratio: 390 / 844;
         object-fit: cover;
@@ -305,7 +305,7 @@
     .fog-veil {
         @apply absolute inset-0;
         background: radial-gradient(120% 90% at 50% 45%, #eef0ff 0%, #c7d2fe 55%, #a5b4fc 100%);
-        animation: fog-veil 1500ms var(--ease-out-soft) 150ms both;
+        animation: fog-veil 2600ms cubic-bezier(0.45, 0, 0.25, 1) 900ms both;
     }
 
     .fog-bank {
@@ -313,7 +313,7 @@
         width: 90vmax;
         height: 55vmax;
         background: radial-gradient(closest-side, rgb(238 240 255 / 0.95), rgb(199 210 254 / 0.6) 55%, transparent);
-        animation: var(--name) 2300ms var(--ease-out-soft) 100ms both;
+        animation: var(--name) 4200ms cubic-bezier(0.45, 0, 0.25, 1) 500ms both;
     }
 
     @keyframes fog-veil {
@@ -338,7 +338,7 @@
 
     /* Con neblina, la portada entra un poco después: aparece mientras se disipa */
     html[data-fog] [data-enter] {
-        animation-delay: calc(var(--i, 0) * 70ms + 650ms);
+        animation-delay: calc(var(--i, 0) * 90ms + 1700ms);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -371,5 +371,319 @@
             @apply bg-brand;
             backdrop-filter: none;
         }
+    }
+}
+
+/* ==========================================================================
+   Celulares de la portada: pantallas a tamaño fijo (270 × 590) que main.js
+   escala al ancho del celular. Así se ven igual que en la página de cada
+   producto, en cualquier pantalla.
+   ========================================================================== */
+.phone-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.2rem;
+    aspect-ratio: 270 / 590;
+}
+
+.phone-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 590px;
+    transform-origin: 0 0;
+    transform: scale(var(--phone-scale, 0.86));
+}
+
+/* ---------- El Sellito: las 5 pantallas del cliente (de su landing) ---------- */
+.lp {
+    --brand: #6d28d9;
+    --reward: #f59e0b;
+    --reward-ink: #1d1d1f;
+    --surface: #f7f5ff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --demo: #5b21b6;
+    --demo-ink: #ffffff;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--ink);
+}
+
+@keyframes lp-fade-up {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+}
+
+@keyframes lp-stamp-in {
+    0% { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.2) rotate(-35deg); }
+    60% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.2) rotate(6deg); }
+    80% { transform: scale(0.94) rotate(-2deg); }
+}
+
+@keyframes lp-ring {
+    0% { opacity: 0.7; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes lp-toast-in {
+    from { opacity: 0; transform: translate3d(0, -120%, 0) scale(0.96); }
+}
+
+@keyframes lp-scan-line {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, var(--scan-distance, 120px), 0); }
+}
+
+@keyframes lp-confetti {
+    0% { opacity: 0; transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.6); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--dx, 0px), 150px, 0) rotate(var(--rot, 280deg)) scale(1); }
+}
+
+@keyframes lp-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+}
+
+@keyframes lp-breathe-glow {
+    0%, 100% { opacity: 0; transform: scale(0.96); }
+    50% { opacity: 0.45; transform: scale(1.08); }
+}
+
+.lp-btn-reward {
+    background: var(--reward);
+    color: var(--reward-ink);
+}
+
+.lp-breathe {
+    position: relative;
+    animation: lp-breathe 3.2s ease-in-out infinite;
+}
+
+.lp-breathe::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    background: var(--brand);
+    z-index: -1;
+    opacity: 0;
+    animation: lp-breathe-glow 3.2s ease-in-out infinite;
+    filter: blur(14px);
+}
+
+.lp-card {
+    background: linear-gradient(150deg, var(--card-color, var(--demo)), color-mix(in srgb, var(--card-color, var(--demo)) 68%, black));
+    color: var(--demo-ink);
+}
+
+.lp-slot {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+}
+
+.lp-slot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px dashed currentColor;
+    opacity: 0.45;
+}
+
+.lp-slot-stamp {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: #fff;
+    color: var(--card-color, var(--demo));
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+.lp-slot.is-filled .lp-slot-stamp {
+    opacity: 1;
+    transform: none;
+    animation: lp-stamp-in 0.6s var(--ease-out) both;
+}
+
+.lp-slot-stamp svg {
+    width: 52%;
+    height: 52%;
+}
+
+.lp-confetti {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.lp-confetti i {
+    position: absolute;
+    top: 8%;
+    left: var(--x, 50%);
+    width: 7px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--c, #ffd60a);
+    opacity: 0;
+}
+
+.lp-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 3px solid currentColor;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.lp-scan-line {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 8%;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, #34c759, transparent);
+    box-shadow: 0 0 14px 2px rgb(52 199 89 / 0.6);
+    animation: lp-scan-line 2.2s ease-in-out infinite;
+}
+
+.lp-screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translate3d(18px, 0, 0) scale(0.98);
+    transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+    pointer-events: none;
+}
+
+.lp-screen.is-active {
+    opacity: 1;
+    transform: none;
+}
+
+.lp-screen.is-entering .lp-enter {
+    animation: lp-fade-up 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 180ms);
+}
+
+.lp-screen.is-entering .lp-enter-stamp {
+    animation: lp-stamp-in 0.65s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 900ms);
+}
+
+.lp-screen.is-entering .lp-enter-toast {
+    animation: lp-toast-in 0.55s var(--ease-spring) both;
+    animation-delay: 1.4s;
+}
+
+.lp-screen.is-entering .lp-enter-ring {
+    animation: lp-ring 1.4s var(--ease-out) 0.3s 2 both;
+}
+
+.lp-screen.is-entering .lp-confetti i {
+    animation: lp-confetti 1.8s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 500ms);
+}
+
+/* ---------- El Menú QR: los 3 pasos con capturas reales (de su landing) ---------- */
+.lpg-screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 350ms ease, visibility 0s linear 350ms;
+}
+
+.lpg-screen.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 350ms ease;
+}
+
+.lpg-screen.is-entering [data-screen-enter] {
+    animation: lpg-enter 600ms var(--ease-out-soft) both;
+    animation-delay: calc(120ms + var(--i, 0) * 90ms);
+}
+
+@keyframes lpg-enter {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+
+/* La cámara "busca" el QR */
+.lpg-screen.is-entering [data-scan] {
+    animation: lpg-scan 900ms var(--ease-out-soft) 250ms both;
+}
+
+@keyframes lpg-scan {
+    from { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+}
+
+/* La captura se desplaza sola, como una grabación de pantalla */
+.lpg-viewport {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    container-type: size;
+}
+
+.lpg-scroll {
+    display: block;
+    will-change: transform;
+}
+
+.lpg-screen.is-active .lpg-scroll {
+    animation: lpg-scroll 11s ease-in-out 1.2s infinite alternate both;
+}
+
+.lpg-screen.is-active .lpg-scroll-late {
+    animation-delay: 3.6s;
+}
+
+@keyframes lpg-scroll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% + 100cqh)); }
+}
+
+/* Tras detectar el QR, el menú se abre desde abajo */
+.lpg-open {
+    transform: translateY(100%);
+}
+
+.lpg-screen.is-active .lpg-open {
+    animation: lpg-open 700ms var(--ease-out-soft) 2.4s forwards;
+}
+
+@keyframes lpg-open {
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-screen,
+    .lpg-screen {
+        transform: none;
+        transition: opacity 200ms ease;
+    }
+
+    .lp-screen *,
+    .lpg-screen * {
+        animation: none !important;
+    }
+
+    .lp-slot.is-filled .lp-slot-stamp {
+        animation: none;
+    }
+
+    .lpg-open,
+    .lpg-screen.is-active .lpg-open {
+        transform: none;
     }
 }

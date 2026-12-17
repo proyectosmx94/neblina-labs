@@ -67,7 +67,7 @@ if (fog) {
     setTimeout(() => {
         fog.remove();
         document.documentElement.removeAttribute('data-fog');
-    }, 2600);
+    }, 5000);
 }
 
 // ---------- Demos de los productos ----------
@@ -180,3 +180,53 @@ if (sellitoDemo) {
         });
     }
 }
+
+// ---------- Celulares de la portada: cada uno repite el recorrido de su producto ----------
+document.querySelectorAll('[data-phone-story]').forEach((screenBox, storyIndex) => {
+    const canvas = screenBox.querySelector('.phone-canvas');
+    const screens = [...canvas.querySelectorAll('[data-screen]')];
+
+    // Las pantallas miden 270 px de ancho; se escalan al ancho real del celular.
+    new ResizeObserver(([entry]) => {
+        canvas.style.setProperty('--phone-scale', entry.contentRect.width / 270);
+    }).observe(screenBox);
+
+    let current = 0;
+    let timer = null;
+
+    const show = (index) => {
+        screens.forEach((screen, i) => {
+            screen.classList.toggle('is-active', i === index);
+            screen.classList.remove('is-entering');
+        });
+        void screens[index].offsetWidth; // reinicia la animación de entrada
+        screens[index].classList.add('is-entering');
+        current = index;
+    };
+
+    if (reduceMotion) {
+        // Sin movimiento: se queda en la última pantalla, la más completa.
+        show(screens.length - 1);
+        return;
+    }
+
+    const next = () => {
+        show((current + 1) % screens.length);
+        timer = setTimeout(next, Number(screens[current].dataset.hold) || 4000);
+    };
+
+    show(0);
+
+    // Solo corre mientras la portada se ve; el segundo celular arranca un poco después.
+    let running = false;
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !running) {
+            running = true;
+            const firstHold = (Number(screens[current].dataset.hold) || 4000) + (fog ? 2200 : 0) + storyIndex * 900;
+            timer = setTimeout(next, firstHold);
+        } else if (!entry.isIntersecting && running) {
+            running = false;
+            clearTimeout(timer);
+        }
+    }).observe(screenBox);
+});
