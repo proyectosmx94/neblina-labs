@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Neblina Labs">
+  <title>Neblina Labs</title>
+  <g transform="translate(-49.83 -49.83) scale(1.1947)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 100H178Q138 100 138 140V212Q138 256 98 256Q138 256 138 300V372Q138 412 178 412H200" stroke="#312E81" stroke-width="44" />
+    <path d="M312 100H334Q374 100 374 140V212Q374 256 414 256Q374 256 374 300V372Q374 412 334 412H312" stroke="#312E81" stroke-width="44" />
+    <g stroke-width="30">
+    <path d="M222 196Q246 183 270 196T318 196" stroke="#818CF8" />
+    <path d="M194 256Q225 269 256 256T318 256" stroke="#A5B4FC" />
+    <path d="M208 316Q231 303 254 316T300 316" stroke="#C7D2FE" />
+    </g>
+  </g>
+</svg>

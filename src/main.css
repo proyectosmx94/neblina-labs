@@ -1,0 +1,83 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Marca Neblina Labs (kit del logo) */
+    --color-indigo-night: #1e1b4b;
+    --color-brand: #312e81;
+    --color-brand-bright: #4338ca;
+    --color-mist-1: #818cf8;
+    --color-mist-2: #a5b4fc;
+    --color-mist-3: #c7d2fe;
+    --color-canvas: #f6f6fc;
+    --color-ink: #17153b;
+    --color-muted: #5b5a7a;
+    --color-hairline: #e5e5f2;
+
+    /* Productos */
+    --color-menu: #f97316;
+    --color-sellito: #6d28d9;
+    --color-sellito-amber: #f59e0b;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-mist-1;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition duration-150 active:scale-[0.97];
+    }
+
+    .btn-light {
+        @apply bg-white text-brand shadow-lg shadow-black/10 hover:bg-mist-3;
+    }
+
+    .btn-ghost-light {
+        @apply text-white ring-1 ring-white/30 hover:bg-white/10;
+    }
+
+    .btn-brand {
+        @apply bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand-bright;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.14em];
+    }
+
+    .section-title {
+        @apply text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl;
+    }
+
+    .card {
+        @apply rounded-3xl bg-white ring-1 ring-hairline;
+    }
+
+    .check-list li {
+        @apply flex gap-3;
+    }
+
+    .check-list li::before {
+        content: "";
+        @apply mt-2 size-1.5 shrink-0 rounded-full bg-current opacity-60;
+    }
+}

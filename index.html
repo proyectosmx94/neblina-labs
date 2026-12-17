@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Neblina Labs · Software para negocios locales en Xalapa</title>
+    <meta name="description" content="Estudio de software en Xalapa, Veracruz. Menú digital con QR, tarjeta de lealtad digital, páginas web para negocios y sistemas a la medida.">
+    <link rel="canonical" href="https://neblinalabs.mx/">
+    <meta name="theme-color" content="#1e1b4b">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Neblina Labs">
+    <meta property="og:title" content="Neblina Labs · Software para negocios locales">
+    <meta property="og:description" content="Menú digital con QR, tarjeta de lealtad digital, páginas web y sistemas a la medida. Hecho en Xalapa.">
+    <meta property="og:url" content="https://neblinalabs.mx/">
+    <meta property="og:image" content="https://neblinalabs.mx/img/og.jpg">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Neblina Labs",
+        "url": "https://neblinalabs.mx/",
+        "logo": "https://neblinalabs.mx/apple-touch-icon.png",
+        "email": "hola@neblinalabs.mx",
+        "telephone": "+52 228 830 3336",
+        "address": { "@type": "PostalAddress", "addressLocality": "Xalapa", "addressRegion": "Veracruz", "addressCountry": "MX" },
+        "areaServed": "MX",
+        "description": "Estudio de software para negocios locales: menú digital con QR, tarjeta de lealtad digital, páginas web y desarrollo a la medida."
+    }
+    </script>
+
+    <link rel="stylesheet" href="/src/main.css">
+</head>
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-brand">Saltar al contenido</a>
+
+    <!-- Portada -->
+    <header class="relative isolate overflow-hidden bg-indigo-night text-white">
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,#4338ca_0%,#312e81_42%,#1e1b4b_100%)]"></div>
+        <!-- Ondas de neblina, como en el logo -->
+        <svg aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-[60%] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
+            <path d="M0 120 C 240 60, 480 180, 720 120 S 1200 60, 1440 120" stroke="#818cf8" stroke-opacity=".22" stroke-width="34" stroke-linecap="round"/>
+            <path d="M0 230 C 260 170, 520 290, 760 230 S 1220 170, 1440 230" stroke="#a5b4fc" stroke-opacity=".14" stroke-width="30" stroke-linecap="round"/>
+            <path d="M0 330 C 220 280, 500 380, 740 330 S 1200 280, 1440 330" stroke="#c7d2fe" stroke-opacity=".09" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8" aria-label="Principal">
+            <a href="/" class="shrink-0" aria-label="Neblina Labs, inicio">
+                <img src="/img/neblina-labs-horizontal-blanco.svg" alt="Neblina Labs" width="164" height="40" class="h-9 w-auto sm:h-10">
+            </a>
+            <div class="hidden items-center gap-7 text-[15px] font-medium text-white/80 md:flex">
+                <a href="#productos" class="hover:text-white">Productos</a>
+                <a href="#servicios" class="hover:text-white">Servicios</a>
+                <a href="#como-trabajamos" class="hover:text-white">Cómo trabajamos</a>
+            </div>
+            <a href="#contacto" class="btn btn-ghost-light px-4 py-2 text-sm">Contacto</a>
+        </nav>
+
+        <div class="mx-auto max-w-6xl px-5 pb-28 pt-16 text-center sm:px-8 sm:pb-36 sm:pt-24">
+            <p class="eyebrow text-mist-2">Estudio de software · Xalapa, Veracruz</p>
+            <h1 class="mx-auto mt-5 max-w-4xl text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-balance sm:text-7xl">
+                Software para negocios locales
+            </h1>
+            <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl">
+                Herramientas sencillas para que tu negocio venda más y trabaje menos: menús digitales, tarjetas de lealtad, páginas web y sistemas hechos a tu medida.
+            </p>
+            <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a href="https://wa.me/522288303336?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Neblina%20Labs%20y%20quiero%20platicar%20sobre%20mi%20negocio." class="btn btn-light w-full sm:w-auto" data-whatsapp>
+                    <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.69 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.36-11.35a11.3 11.3 0 0 0-3.33-8.03"/></svg>
+                    Platiquemos por WhatsApp
+                </a>
+                <a href="#productos" class="btn btn-ghost-light w-full sm:w-auto">Ver productos</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <!-- Productos -->
+        <section id="productos" class="scroll-mt-6 px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="productos-titulo">
+            <div class="mx-auto max-w-6xl">
+                <div class="max-w-2xl">
+                    <p class="eyebrow text-brand">Productos</p>
+                    <h2 id="productos-titulo" class="section-title mt-3">Listos para usar hoy, con 30 días gratis</h2>
+                    <p class="mt-4 text-lg text-muted text-pretty">Los creamos para negocios como el tuyo. Te ayudamos a dejarlos listos y no necesitas tarjeta para probarlos.</p>
+                </div>
+
+                <div class="mt-12 grid gap-6 lg:grid-cols-2">
+                    <!-- El Menú QR -->
+                    <article class="card flex flex-col p-7 sm:p-9">
+                        <div class="flex items-center gap-4">
+                            <img src="/img/el-menu-qr.svg" alt="" width="64" height="64" class="size-16 rounded-2xl shadow-lg shadow-menu/25">
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">El Menú QR</h3>
+                                <p class="text-muted">Tu menú digital con código QR</p>
+                            </div>
+                        </div>
+                        <ul class="check-list mt-7 space-y-3 text-[15px] text-ink/85">
+                            <li>Tu menú con fotos, precios y promociones, siempre al día desde tu celular.</li>
+                            <li>Tus clientes piden por WhatsApp directo desde el menú.</li>
+                            <li>Código QR listo para imprimir en tus mesas y tu mostrador.</li>
+                        </ul>
+                        <p class="mt-7 text-sm text-muted"><strong class="text-2xl font-bold tracking-tight text-ink">$200</strong> al mes · 30 días gratis</p>
+                        <div class="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-6">
+                            <a href="https://elmenuqr.mx/menu/demo" class="btn bg-menu px-5 py-2.5 text-white hover:brightness-110">Ver un menú de ejemplo</a>
+                            <a href="https://elmenuqr.mx" class="btn px-4 py-2.5 text-menu ring-1 ring-menu/30 hover:bg-menu/5">elmenuqr.mx →</a>
+                        </div>
+                    </article>
+
+                    <!-- El Sellito -->
+                    <article class="card flex flex-col p-7 sm:p-9">
+                        <div class="flex items-center gap-4">
+                            <img src="/img/el-sellito.svg" alt="" width="64" height="64" class="size-16 rounded-2xl shadow-lg shadow-sellito/25">
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">El Sellito</h3>
+                                <p class="text-muted">Tarjeta de lealtad digital</p>
+                            </div>
+                        </div>
+                        <ul class="check-list mt-7 space-y-3 text-[15px] text-ink/85">
+                            <li>Tus clientes juntan sellos en su celular, sin descargar ninguna app.</li>
+                            <li>Agenda de citas en línea, con anticipo si lo necesitas.</li>
+                            <li>Ve quién regresa, quién dejó de venir y escríbele por WhatsApp.</li>
+                        </ul>
+                        <p class="mt-7 text-sm text-muted"><strong class="text-2xl font-bold tracking-tight text-ink">$100</strong> al mes · 30 días gratis</p>
+                        <div class="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-6">
+                            <a href="https://elsellito.mx/s/maison-belle" class="btn bg-sellito px-5 py-2.5 text-white hover:brightness-110">Ver una tarjeta de ejemplo</a>
+                            <a href="https://elsellito.mx" class="btn px-4 py-2.5 text-sellito ring-1 ring-sellito/30 hover:bg-sellito/5">elsellito.mx →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="servicios" class="scroll-mt-6 bg-white px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="servicios-titulo">
+            <div class="mx-auto max-w-6xl">
+                <div class="max-w-2xl">
+                    <p class="eyebrow text-brand">Servicios</p>
+                    <h2 id="servicios-titulo" class="section-title mt-3">¿Necesitas algo hecho a tu medida?</h2>
+                    <p class="mt-4 text-lg text-muted text-pretty">También hacemos proyectos para tu negocio, desde una página web hasta el sistema que hoy llevas en libretas y hojas de Excel.</p>
+                </div>
+
+                <div class="mt-12 grid gap-6 lg:grid-cols-2">
+                    <article class="rounded-3xl bg-canvas p-7 ring-1 ring-hairline sm:p-9">
+                        <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white" aria-hidden="true">
+                            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.5-2.5 3.5-5.5 3.5-9S14.5 5.5 12 3m0 18c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3M3.5 9h17M3.5 15h17"/></svg>
+                        </span>
+                        <h3 class="mt-6 text-2xl font-bold tracking-tight">Páginas web para negocios</h3>
+                        <p class="mt-3 text-[15px] leading-relaxed text-muted">Una página rápida con tus servicios, fotos y horarios, pensada para que te encuentren en Google cuando buscan lo que vendes en tu ciudad.</p>
+                        <ul class="check-list mt-6 space-y-3 text-[15px] text-ink/85">
+                            <li>Diseñada primero para celular.</li>
+                            <li>Botón de WhatsApp, mapa y cómo llegar.</li>
+                            <li>Lista para Google: títulos, descripción y ficha de tu negocio.</li>
+                        </ul>
+                    </article>
+
+                    <article class="rounded-3xl bg-canvas p-7 ring-1 ring-hairline sm:p-9">
+                        <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white" aria-hidden="true">
+                            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7 4 12l4 5m8-10 4 5-4 5M13.5 4.5l-3 15"/></svg>
+                        </span>
+                        <h3 class="mt-6 text-2xl font-bold tracking-tight">Desarrollo a la medida</h3>
+                        <p class="mt-3 text-[15px] leading-relaxed text-muted">Sistemas para lo que tu negocio todavía hace a mano: citas, pedidos, inventarios, cotizaciones o reportes.</p>
+                        <ul class="check-list mt-6 space-y-3 text-[15px] text-ink/85">
+                            <li>Un panel web para ti y tu equipo, desde cualquier dispositivo.</li>
+                            <li>Conectado con las herramientas que ya usas.</li>
+                            <li>Te acompañamos después de la entrega.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cómo trabajamos -->
+        <section id="como-trabajamos" class="scroll-mt-6 px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="proceso-titulo">
+            <div class="mx-auto max-w-6xl">
+                <div class="max-w-2xl">
+                    <p class="eyebrow text-brand">Cómo trabajamos</p>
+                    <h2 id="proceso-titulo" class="section-title mt-3">Claro desde el principio</h2>
+                </div>
+                <ol class="mt-12 grid gap-6 md:grid-cols-3">
+                    <li class="card p-7">
+                        <span class="text-sm font-bold tabular-nums text-mist-1">01</span>
+                        <h3 class="mt-3 text-lg font-bold tracking-tight">Platicamos</h3>
+                        <p class="mt-2 text-[15px] leading-relaxed text-muted">Nos cuentas cómo funciona tu negocio y qué te quita tiempo. La primera plática no tiene costo.</p>
+                    </li>
+                    <li class="card p-7">
+                        <span class="text-sm font-bold tabular-nums text-mist-1">02</span>
+                        <h3 class="mt-3 text-lg font-bold tracking-tight">Te mandamos una propuesta</h3>
+                        <p class="mt-2 text-[15px] leading-relaxed text-muted">Por escrito: qué vamos a hacer, cuánto cuesta y cuándo queda, antes de empezar.</p>
+                    </li>
+                    <li class="card p-7">
+                        <span class="text-sm font-bold tabular-nums text-mist-1">03</span>
+                        <h3 class="mt-3 text-lg font-bold tracking-tight">Lo ves funcionando</h3>
+                        <p class="mt-2 text-[15px] leading-relaxed text-muted">Te enseñamos avances, lo ajustamos contigo y te acompañamos cuando ya está en uso.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="scroll-mt-6 px-5 pb-20 sm:px-8 sm:pb-28" aria-labelledby="contacto-titulo">
+            <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand px-6 py-14 text-center text-white sm:px-12 sm:py-20">
+                <svg aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none">
+                    <path d="M0 300 C 220 240, 460 360, 700 300 S 1060 240, 1200 290" stroke="#818cf8" stroke-opacity=".25" stroke-width="30" stroke-linecap="round"/>
+                    <path d="M0 370 C 260 320, 520 420, 760 370 S 1080 320, 1200 360" stroke="#c7d2fe" stroke-opacity=".12" stroke-width="26" stroke-linecap="round"/>
+                </svg>
+                <h2 id="contacto-titulo" class="section-title mx-auto max-w-2xl">Cuéntanos qué necesita tu negocio</h2>
+                <p class="mx-auto mt-4 max-w-xl text-lg text-white/75 text-pretty">Estamos en Xalapa y trabajamos con negocios de todo México.</p>
+                <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a href="https://wa.me/522288303336?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Neblina%20Labs%20y%20quiero%20platicar%20sobre%20mi%20negocio." class="btn btn-light w-full sm:w-auto">WhatsApp 228 830 3336</a>
+                    <a href="mailto:hola@neblinalabs.mx" class="btn btn-ghost-light w-full sm:w-auto">hola@neblinalabs.mx</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-hairline bg-white px-5 py-10 sm:px-8">
+        <div class="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <img src="/img/neblina-labs-horizontal-color.svg" alt="Neblina Labs" width="148" height="36" class="h-8 w-auto">
+                <p class="mt-2 text-sm text-muted">Hecho en Xalapa, Veracruz.</p>
+            </div>
+            <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Pie de página">
+                <a href="https://elmenuqr.mx" class="hover:text-ink">El Menú QR</a>
+                <a href="https://elsellito.mx" class="hover:text-ink">El Sellito</a>
+                <a href="#servicios" class="hover:text-ink">Servicios</a>
+                <a href="mailto:hola@neblinalabs.mx" class="hover:text-ink">hola@neblinalabs.mx</a>
+            </nav>
+        </div>
+        <p class="mx-auto mt-8 max-w-6xl text-xs text-muted">© <span data-year>2026</span> Neblina Labs</p>
+    </footer>
+
+    <script type="module">
+        document.querySelector('[data-year]').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
