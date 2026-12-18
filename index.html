@@ -45,10 +45,6 @@
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
         <defs>
-            <symbol id="lp-icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-                <circle cx="12" cy="13" r="3.5" />
-            </symbol>
             <symbol id="lp-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 6 9 17l-5-5" />
             </symbol>
@@ -121,54 +117,115 @@
                 </div>
             </div>
 
-            <!-- Los dos productos, en celular: cada uno repite su recorrido (como en su propia página) -->
-            <div class="tilt relative mx-auto h-[430px] w-full max-w-[430px] sm:h-[540px] lg:h-[600px]" data-tilt-stage aria-label="El Menú QR y El Sellito funcionando en un celular" role="img">
-                <div class="absolute left-0 top-10 w-[54%] -rotate-[5deg] sm:top-12" data-enter="phone" style="--i:3">
+            <!-- Los dos productos, en celular: las mismas portadas de elmenuqr.mx y elsellito.mx -->
+            <div class="tilt relative mx-auto h-[430px] w-full max-w-[430px] sm:h-[540px] lg:h-[600px]" data-tilt-stage data-hero-phones aria-label="El Menú QR y El Sellito funcionando en un celular" role="img">
+                <!-- Etiquetas flotantes -->
+                <div class="hero-chip absolute -left-10 top-[40%] z-20 hidden w-40 p-3 sm:block lg:-left-24" style="--d:0ms">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">Actualizado ahora</p>
+                    <p class="mt-1 text-[13px] font-semibold">Alitas (9 pzas)</p>
+                    <p class="mt-0.5 flex items-baseline gap-2"><span class="text-lg font-bold tracking-tight">$98</span><span class="text-xs text-muted line-through">$89</span></p>
+                </div>
+                <div class="hero-chip absolute -left-8 -bottom-[2%] z-20 hidden w-24 p-2 sm:block lg:-left-20" style="--d:150ms">
+                    <img src="/img/menu-qr/qr-demo.webp" alt="" width="400" height="400" class="h-auto w-full rounded-lg">
+                    <p class="mt-1.5 text-center text-[10px] font-semibold leading-tight text-muted">Escanea y mira el menú demo</p>
+                </div>
+                <div class="hero-chip absolute left-[38%] top-[58%] z-20 hidden items-center gap-2.5 px-3 py-2.5 text-[13px] font-semibold sm:flex" style="--d:300ms">
+                    <span class="grid size-7 place-items-center rounded-lg bg-sellito-amber text-ink"><svg class="size-4" aria-hidden="true"><use href="#lp-icon-gift"></use></svg></span> Premio listo
+                </div>
+                <div class="hero-chip absolute -right-4 bottom-[12%] z-20 hidden items-center gap-2.5 px-3 py-2.5 text-[13px] font-semibold sm:flex lg:-right-10" style="--d:450ms">
+                    <span class="grid size-7 place-items-center rounded-lg bg-[#30d158] text-white"><svg class="size-4" aria-hidden="true"><use href="#lp-icon-check"></use></svg></span> Cliente frecuente
+                </div>
+
+                <!-- El Menú QR: el menú de El Rincón Botanero; los platillos entran y las categorías cambian solas -->
+                <div class="absolute left-0 top-12 w-[49%] -rotate-[4deg] sm:top-16" data-enter="phone" style="--i:3">
                     <div class="phone">
-                        <div class="phone-screen bg-white" data-phone-story="menu">
-                            <div class="phone-canvas">
-                            <!-- 1 · Registro -->
-                            <div class="lpg-screen is-active bg-white pt-9" data-screen data-hold="5000">
-                                <div class="lpg-viewport">
-                                    <img src="/img/menu-qr/paso-1-registro.webp" alt="" width="560" height="1473" class="lpg-scroll w-full">
-                                </div>
-                            </div>
-                            <!-- 2 · Platillos en el panel -->
-                            <div class="lpg-screen bg-[#f5f5f7] pt-9" data-screen data-hold="5500">
-                                <div class="lpg-viewport">
-                                    <img src="/img/menu-qr/paso-2-platillos.webp" alt="" loading="lazy" width="560" height="2441" class="lpg-scroll w-full">
-                                </div>
-                            </div>
-                            <!-- 3 · La cámara detecta el QR de la mesa y se abre el menú -->
-                            <div class="lpg-screen bg-linear-to-b from-[#3a3a3c] via-[#2c2c2e] to-[#1c1c1e]" data-screen data-hold="8500">
-                                <div class="absolute left-1/2 top-[40%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-2">
-                                    <img src="/img/menu-qr/qr-demo.webp" alt="" loading="lazy" width="400" height="400" class="h-auto w-full">
-                                    <p class="mt-1 text-center text-[10px] font-semibold text-[#1d1d1f]">Escanea y mira el menú</p>
-                                </div>
-                                <div data-scan class="absolute left-1/2 top-[40%] aspect-square w-[68%] -translate-x-1/2 -translate-y-1/2">
-                                    <span class="absolute left-0 top-0 h-5 w-5 rounded-tl-lg border-l-[3px] border-t-[3px] border-[#ffd60a]"></span>
-                                    <span class="absolute right-0 top-0 h-5 w-5 rounded-tr-lg border-r-[3px] border-t-[3px] border-[#ffd60a]"></span>
-                                    <span class="absolute bottom-0 left-0 h-5 w-5 rounded-bl-lg border-b-[3px] border-l-[3px] border-[#ffd60a]"></span>
-                                    <span class="absolute bottom-0 right-0 h-5 w-5 rounded-br-lg border-b-[3px] border-r-[3px] border-[#ffd60a]"></span>
-                                </div>
-                                <div data-screen-enter style="--i:6" class="absolute left-1/2 top-[72%] -translate-x-1/2 whitespace-nowrap rounded-full bg-[#ffd60a] px-3.5 py-1.5 text-[11px] font-semibold text-[#1d1d1f] shadow-lg">
-                                    elmenuqr.mx/menu/demo
-                                </div>
-                                <!-- El menú se abre encima, como al tocar el enlace -->
-                                <div class="lpg-open absolute inset-0 bg-white">
-                                    <div class="lpg-viewport h-full">
-                                        <img src="/img/menu-qr/paso-3-menu.webp" alt="" loading="lazy" width="560" height="2728" class="lpg-scroll lpg-scroll-late w-full">
+                        <div class="phone-screen bg-[#f5f5f7]" data-phone-fit>
+                            <div class="phone-canvas text-[#1d1d1f]" data-hero-menu>
+                                <div class="relative px-5 pb-4 pt-11 text-center text-white">
+                                    <img src="/img/menu-qr/demo/portada.webp" alt="" width="900" height="506" class="absolute inset-0 size-full object-cover">
+                                    <div class="absolute inset-0 bg-black/55"></div>
+                                    <div class="relative">
+                                        <img src="/img/menu-qr/demo/logo.webp" alt="" width="96" height="96" class="mx-auto size-14 rounded-2xl ring-2 ring-white/30">
+                                        <p class="mt-2 text-xl font-bold tracking-tight">El Rincón Botanero</p>
+                                        <p class="text-[11px] text-white/80">Nos gusta comer y beber.</p>
+                                        <div class="mt-3 flex items-center gap-2 rounded-2xl bg-white/90 px-3 py-2 text-left text-xs text-[#6e6e73]">
+                                            <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+                                            Buscar platillos
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                                <div class="flex gap-2 overflow-hidden px-4 pt-4">
+                                    <span class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap" data-hero-tab data-active>Las Botanas</span>
+                                    <span class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap" data-hero-tab>Antojitos</span>
+                                    <span class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap" data-hero-tab>Papas</span>
+                                </div>
+                                <div class="mt-3 px-4">
+                                    <div class="space-y-2.5" data-hero-panel>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:0">
+                                            <img src="/img/menu-qr/demo/alitas.webp" alt="" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Alitas (9 pzas)</span><span class="block truncate text-[11px] text-[#6e6e73]">Buffalo, BBQ o Lemon pepper</span></span>
+                                            <span class="text-[13px] font-bold">$98</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:1">
+                                            <img src="/img/menu-qr/demo/nachos.webp" alt="" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Nachos Arrechos</span><span class="block truncate text-[11px] text-[#6e6e73]">Arrachera, chorizo y queso gouda</span></span>
+                                            <span class="text-[13px] font-bold">$145</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:2">
+                                            <img src="/img/menu-qr/demo/guacamole.webp" alt="" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Guacamole</span><span class="block truncate text-[11px] text-[#6e6e73]">Aguacate, cebolla, cilantro y limón</span></span>
+                                            <span class="text-[13px] font-bold">$55</span>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2.5" data-hero-panel hidden>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:0">
+                                            <img src="/img/menu-qr/demo/arrachera.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Taco de Arrachera</span><span class="block truncate text-[11px] text-[#6e6e73]">130 gr</span></span>
+                                            <span class="text-[13px] font-bold">$89</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:1">
+                                            <img src="/img/menu-qr/demo/quesadillas.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Quesadillas (2 pzas)</span><span class="block truncate text-[11px] text-[#6e6e73]">Con queso fundido</span></span>
+                                            <span class="text-[13px] font-bold">$52</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:2">
+                                            <img src="/img/menu-qr/demo/gringa.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Gringa</span><span class="block truncate text-[11px] text-[#6e6e73]">Pastor con queso</span></span>
+                                            <span class="text-[13px] font-bold">$105</span>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2.5" data-hero-panel hidden>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:0">
+                                            <img src="/img/menu-qr/demo/picositas.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Papas Picositas</span><span class="block truncate text-[11px] text-[#6e6e73]">Bañadas en salsa</span></span>
+                                            <span class="text-[13px] font-bold">$125</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:1">
+                                            <img src="/img/menu-qr/demo/cambray.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Súper Cambray</span><span class="block truncate text-[11px] text-[#6e6e73]">Papas cambray preparadas</span></span>
+                                            <span class="text-[13px] font-bold">$87</span>
+                                        </div>
+                                        <div class="hero-dish flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]" style="--i:2">
+                                            <img src="/img/menu-qr/demo/francesa.webp" alt="" loading="lazy" width="48" height="48" class="size-12 shrink-0 rounded-xl object-cover">
+                                            <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Papas a la Francesa</span><span class="block truncate text-[11px] text-[#6e6e73]">Clásicas y crujientes</span></span>
+                                            <span class="text-[13px] font-bold">$65</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute inset-x-4 bottom-5 rounded-2xl bg-linear-to-br from-orange-500 to-orange-700 p-4 text-white">
+                                    <p class="text-[10px] font-medium uppercase tracking-widest text-white/75">Promoción</p>
+                                    <p class="mt-1 text-sm font-semibold">Hamburguesas 2×1</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="absolute right-0 top-0 w-[56%] rotate-[4deg]" data-enter="phone" style="--i:5">
+
+                <!-- El Sellito: los sellos caen uno a uno y llega el aviso -->
+                <div class="absolute right-0 top-0 w-[49%] rotate-[4deg]" data-enter="phone" style="--i:5">
                     <div class="phone">
-                        <div class="phone-screen lp bg-(--surface)" data-phone-story="sellito">
-                            <div class="phone-canvas">
+                        <div class="phone-screen lp bg-(--surface)" data-phone-fit>
+                            <div class="phone-canvas" data-hero-sellito>
                                 <div class="relative z-20 flex items-center justify-between px-[10%] pt-3.5 text-[11px] font-semibold">
                                     <span>9:41</span>
                                     <span class="flex items-center gap-1">
@@ -176,17 +233,37 @@
                                         <span class="ml-1 block h-[10px] w-[20px] rounded-[3px] border border-current p-[1px]"><span class="block h-full w-3/4 rounded-[1px] bg-current"></span></span>
                                     </span>
                                 </div>
-                                <div class="absolute inset-x-0 top-10 bottom-0">
-                                    <div class="lp-screen bg-[#0e0e10] text-white  is-active " data-screen data-hold="3600">
-                                        <div class="flex h-full flex-col items-center px-6 pt-12">
-                                            <p class="lp-enter flex items-center gap-1.5 text-[12px] font-medium text-white/70" style="--i: 0"><svg class="size-5 size-4" aria-hidden="true"><use href="#lp-icon-camera"></use></svg>
-                                 Cámara</p>
-                                            <div class="lp-enter relative mt-8 aspect-square w-[78%]" style="--i: 1">
-                                                <span class="absolute top-0 left-0 size-8 rounded-tl-2xl border-t-4 border-l-4 border-white"></span>
-                                                <span class="absolute top-0 right-0 size-8 rounded-tr-2xl border-t-4 border-r-4 border-white"></span>
-                                                <span class="absolute bottom-0 left-0 size-8 rounded-bl-2xl border-b-4 border-l-4 border-white"></span>
-                                                <span class="absolute right-0 bottom-0 size-8 rounded-br-2xl border-r-4 border-b-4 border-white"></span>
-                                                <div class="absolute inset-[14%] overflow-hidden rounded-xl bg-white p-2"><svg viewBox="0 0 25 25" class="size-full" shape-rendering="crispEdges" aria-hidden="true">
+                                <div class="hero-toast absolute inset-x-3 top-10 z-30 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3 py-2.5 text-[13px] font-semibold shadow-lg ring-1 ring-black/5" data-hero-toast>
+                                    <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-(--demo) text-white"><svg class="size-4" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span>
+                                    +1 sello · Te faltan 3
+                                </div>
+                                <div class="lp-card relative overflow-hidden rounded-[1.6rem] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] mx-3.5 mt-16" data-hero-card>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20 text-[11px] font-bold tracking-wide">EF</span>
+                                        <div class="min-w-0 flex-1 leading-tight">
+                                            <p class="truncate text-[13px] font-semibold">Barbería El Filo</p>
+                                            <p class="truncate text-[11px] opacity-80">Ana</p>
+                                        </div>
+                                        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums"><span data-progress>5</span> / 8</span>
+                                    </div>
+                                    <div class="mt-4 grid grid-cols-4 gap-2">
+                                        <span class="lp-slot is-filled" data-slot="1"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="2"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="3"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="4"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="5"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot" data-slot="6"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot" data-slot="7"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot" data-slot="8"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                    </div>
+                                    <div class="mt-4 rounded-xl bg-white/15 px-3 py-2.5">
+                                        <p class="text-[9px] font-semibold tracking-wider uppercase opacity-75">Recompensa</p>
+                                        <p class="text-[13px] leading-snug font-semibold">Un corte gratis</p>
+                                        <p class="mt-1 text-[11px] opacity-90" data-remaining>Te faltan 3 sellos</p>
+                                    </div>
+                                </div>
+                                <div class="mx-3.5 mt-3 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5">
+                                    <div class="size-14 shrink-0 overflow-hidden rounded-lg p-1 ring-1 ring-black/5"><svg viewBox="0 0 25 25" class="size-full" shape-rendering="crispEdges" aria-hidden="true">
                                     <rect width="25" height="25" fill="#fff" />
                                             <rect x="0" y="0" width="7" height="7" fill="#1d1d1f" />
                                         <rect x="1" y="1" width="5" height="5" fill="#fff" />
@@ -198,263 +275,10 @@
                                         <rect x="1" y="19" width="5" height="5" fill="#fff" />
                                         <rect x="2" y="20" width="3" height="3" fill="#1d1d1f" />
                                         <path fill="#1d1d1f" d="M7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM16 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM23 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM0 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" />
-                                </svg>
-                                </div>
-                                                <span class="lp-scan-line" style="--scan-distance: 150px"></span>
-                                            </div>
-                                            <div class="lp-enter-toast mt-10 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-[12px] text-(--ink) shadow-lg">
-                                                <span class="grid size-8 place-items-center rounded-lg bg-(--demo) text-[10px] font-bold text-white">EF</span>
-                                                <span class="leading-tight"><span class="block font-semibold">Barbería El Filo</span><span class="text-(--muted)">elsellito.mx/s/el-filo</span></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="lp-screen" data-screen data-hold="4000">
-                                        <div class="flex h-full flex-col px-4 pt-5">
-                                            <div class="lp-enter flex items-center gap-2.5" style="--i: 0">
-                                                <span class="grid size-10 place-items-center rounded-xl bg-(--demo) text-[11px] font-bold text-white">EF</span>
-                                                <div class="leading-tight"><p class="text-[14px] font-semibold">Barbería El Filo</p><p class="text-[11px] text-(--muted)">El Filo Centro</p></div>
-                                            </div>
-                                            <div class="lp-enter mt-4 space-y-2 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.05)]" style="--i: 1">
-                                                <div class="rounded-lg bg-(--surface) px-3 py-2 text-[12px]"><span class="block text-[9px] text-(--muted)">Tu nombre</span>Ana</div>
-                                                <div class="rounded-lg bg-(--surface) px-3 py-2 text-[12px]"><span class="block text-[9px] text-(--muted)">Tu teléfono</span>+52 228 123 4567</div>
-                                            </div>
-                                            <div class="lp-enter mt-4 rounded-2xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(0,0,0,0.05)]" style="--i: 2">
-                                                <p class="text-[12px] text-(--muted)">Muestra este código al cajero:</p>
-                                                <div class="mt-3 flex justify-center gap-1.5">
-                                                                            <span class="lp-enter grid h-12 w-10 place-items-center rounded-xl bg-(--surface) font-mono text-2xl font-semibold ring-1 ring-black/5" style="--i: 3">4</span>
-                                                                            <span class="lp-enter grid h-12 w-10 place-items-center rounded-xl bg-(--surface) font-mono text-2xl font-semibold ring-1 ring-black/5" style="--i: 4">8</span>
-                                                                            <span class="lp-enter grid h-12 w-10 place-items-center rounded-xl bg-(--surface) font-mono text-2xl font-semibold ring-1 ring-black/5" style="--i: 5">2</span>
-                                                                            <span class="lp-enter grid h-12 w-10 place-items-center rounded-xl bg-(--surface) font-mono text-2xl font-semibold ring-1 ring-black/5" style="--i: 6">1</span>
-                                                                    </div>
-                                                <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-(--muted)"><span class="size-2 animate-pulse rounded-full bg-(--demo)"></span> Esperando aprobación</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="lp-screen" data-screen data-hold="3400">
-                                        <div class="flex h-full flex-col items-center px-4 pt-6">
-                                            <div class="lp-enter relative grid size-16 place-items-center rounded-full bg-[#30d158] text-white" style="--i: 0">
-                                                <span class="lp-ring lp-enter-ring text-[#30d158]"></span>
-                                                <svg class="size-5 size-8" aria-hidden="true"><use href="#lp-icon-check"></use></svg>
-                                            </div>
-                                            <p class="lp-enter mt-3 text-[15px] font-semibold" style="--i: 1">¡Aprobado!</p>
-                                            <p class="lp-enter text-[11px] text-(--muted)" style="--i: 2">Tu tarjeta está lista</p>
-                                            <div style="--i: 4;" class="lp-card relative overflow-hidden rounded-[1.6rem] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] lp-enter mt-5 w-full">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20 text-[11px] font-bold tracking-wide">EF</span>
-                                        <div class="min-w-0 flex-1 leading-tight">
-                                            <p class="truncate text-[13px] font-semibold">Barbería El Filo</p>
-                                            <p class="truncate text-[11px] opacity-80">Ana</p>
-                                        </div>
-                                        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums"><span data-progress>0</span> / 8</span>
-                                    </div>
-                                    <div class="mt-4 grid gap-2" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-                                                    <span class="lp-slot" data-slot="1">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="2">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="3">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="4">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="5">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="6">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="7">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="8">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                            </div>
-                                    <div class="mt-4 rounded-xl bg-white/15 px-3 py-2.5">
-                                        <p class="text-[9px] font-semibold tracking-wider uppercase opacity-75">Recompensa</p>
-                                        <p class="text-[13px] leading-snug font-semibold">Un corte gratis</p>
-                                        <p class="mt-1 text-[11px] opacity-90" data-remaining>Te faltan 8 sellos</p>
-                                    </div>
-                                </div>
-                                        </div>
-                                    </div>
-                                    <div class="lp-screen" data-screen data-hold="4200">
-                                        <div class="px-3.5 pt-14">
-                                            <div style="--i: 0;" class="lp-card relative overflow-hidden rounded-[1.6rem] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] lp-enter">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20 text-[11px] font-bold tracking-wide">EF</span>
-                                        <div class="min-w-0 flex-1 leading-tight">
-                                            <p class="truncate text-[13px] font-semibold">Barbería El Filo</p>
-                                            <p class="truncate text-[11px] opacity-80">Ana</p>
-                                        </div>
-                                        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums"><span data-progress>4</span> / 8</span>
-                                    </div>
-                                    <div class="mt-4 grid gap-2" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-                                                    <span class="lp-slot is-filled" data-slot="1">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="2">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="3">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="4">
-                                                <span class="lp-slot-stamp lp-enter-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="5">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="6">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="7">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot" data-slot="8">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                            </div>
-                                    <div class="mt-4 rounded-xl bg-white/15 px-3 py-2.5">
-                                        <p class="text-[9px] font-semibold tracking-wider uppercase opacity-75">Recompensa</p>
-                                        <p class="text-[13px] leading-snug font-semibold">Un corte gratis</p>
-                                        <p class="mt-1 text-[11px] opacity-90" data-remaining>Te faltan 4 sellos</p>
-                                    </div>
-                                </div>
-                                            <div class="lp-enter mt-4 rounded-2xl bg-white p-3 text-[11px] shadow-[0_1px_2px_rgba(0,0,0,0.05)]" style="--i: 1">
-                                                <p class="font-semibold">Tus últimas visitas</p>
-                                                <p class="mt-1.5 flex justify-between text-(--muted)"><span>+1 sello · El Filo Centro</span><span>ahora</span></p>
-                                                <p class="mt-1 flex justify-between text-(--muted)"><span>+1 sello · El Filo Ánimas</span><span>mar</span></p>
-                                            </div>
-                                        </div>
-                                        <div class="lp-enter-toast absolute inset-x-3 top-1 z-10 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-[12px] font-semibold shadow-[0_12px_30px_-10px_rgba(0,0,0,0.35)] ring-1 ring-black/5">
-                                            <span class="grid size-7 place-items-center rounded-lg bg-(--demo) text-white"><svg class="size-5 size-4" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                </span>
-                                            +1 sello · Te faltan 4
-                                        </div>
-                                    </div>
-                                    <div class="lp-screen" data-screen data-hold="5200">
-                                        <div class="relative px-3.5 pt-5">
-                                            <p class="lp-enter text-center text-[15px] font-semibold" style="--i: 0">🎉 ¡Completaste tu tarjeta!</p>
-                                            <div style="--i: 1;" class="lp-card relative overflow-hidden rounded-[1.6rem] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] lp-enter mt-4">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20 text-[11px] font-bold tracking-wide">EF</span>
-                                        <div class="min-w-0 flex-1 leading-tight">
-                                            <p class="truncate text-[13px] font-semibold">Barbería El Filo</p>
-                                            <p class="truncate text-[11px] opacity-80">Ana</p>
-                                        </div>
-                                        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums"><span data-progress>8</span> / 8</span>
-                                    </div>
-                                    <div class="mt-4 grid gap-2" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-                                                    <span class="lp-slot is-filled" data-slot="1">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="2">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="3">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="4">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="5">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="6">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="7">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                                    <span class="lp-slot is-filled" data-slot="8">
-                                                <span class="lp-slot-stamp">
-                                                    <svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg>
-                                                </span>
-                                            </span>
-                                            </div>
-                                    <div class="mt-4 rounded-xl bg-white/15 px-3 py-2.5">
-                                        <p class="text-[9px] font-semibold tracking-wider uppercase opacity-75">Recompensa</p>
-                                        <p class="text-[13px] leading-snug font-semibold">Un corte gratis</p>
-                                        <p class="mt-1 text-[11px] opacity-90" data-remaining>¡Tarjeta completa!</p>
-                                    </div>
-                                </div>
-                                            <div class="lp-enter mt-4" style="--i: 3">
-                                                <span class="lp-breathe lp-btn-reward flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[13px] font-semibold">
-                                                    <svg class="size-5 size-4" aria-hidden="true"><use href="#lp-icon-gift"></use></svg>
-                                 Canjear recompensa
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="lp-confetti" aria-hidden="true">
-                                            <i style="--i: 0; --x: 6%; --c: #ffd60a; --dx: -30px; --rot: 180deg"></i>
-                                            <i style="--i: 1; --x: 43%; --c: #ff9f0a; --dx: -7px; --rot: 233deg"></i>
-                                            <i style="--i: 2; --x: 80%; --c: #30d158; --dx: 16px; --rot: 286deg"></i>
-                                            <i style="--i: 3; --x: 29%; --c: #64d2ff; --dx: -21px; --rot: 339deg"></i>
-                                            <i style="--i: 4; --x: 66%; --c: #ff375f; --dx: 2px; --rot: 392deg"></i>
-                                            <i style="--i: 5; --x: 15%; --c: #ffffff; --dx: 25px; --rot: 445deg"></i>
-                                            <i style="--i: 6; --x: 52%; --c: #ffd60a; --dx: -12px; --rot: 498deg"></i>
-                                            <i style="--i: 7; --x: 89%; --c: #ff9f0a; --dx: 11px; --rot: 191deg"></i>
-                                            <i style="--i: 8; --x: 38%; --c: #30d158; --dx: -26px; --rot: 244deg"></i>
-                                            <i style="--i: 9; --x: 75%; --c: #64d2ff; --dx: -3px; --rot: 297deg"></i>
-                                            <i style="--i: 10; --x: 24%; --c: #ff375f; --dx: 20px; --rot: 350deg"></i>
-                                            <i style="--i: 11; --x: 61%; --c: #ffffff; --dx: -17px; --rot: 403deg"></i>
-                                            <i style="--i: 12; --x: 10%; --c: #ffd60a; --dx: 6px; --rot: 456deg"></i>
-                                            <i style="--i: 13; --x: 47%; --c: #ff9f0a; --dx: 29px; --rot: 509deg"></i>
-                                            <i style="--i: 14; --x: 84%; --c: #30d158; --dx: -8px; --rot: 202deg"></i>
-                                            <i style="--i: 15; --x: 33%; --c: #64d2ff; --dx: 15px; --rot: 255deg"></i>
-                                            <i style="--i: 16; --x: 70%; --c: #ff375f; --dx: -22px; --rot: 308deg"></i>
-                                            <i style="--i: 17; --x: 19%; --c: #ffffff; --dx: 1px; --rot: 361deg"></i>
-                                    </div>
+                                </svg></div>
+                                    <div class="min-w-0 text-left">
+                                        <p class="text-[13px] font-semibold leading-tight">Muestra este código en caja</p>
+                                        <p class="text-[11px] text-(--muted)">El cajero lo escanea para darte tu sello.</p>
                                     </div>
                                 </div>
                             </div>
@@ -511,106 +335,122 @@
                             <a href="https://elmenuqr.mx" class="btn text-menu-deep ring-1 ring-menu/30 ring-inset">elmenuqr.mx</a>
                         </div>
                     </div>
-                    <div class="relative isolate flex justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-orange-50 via-orange-100 to-amber-50 px-6 pt-12 sm:px-16" data-demo="menu" aria-label="Demostración de El Menú QR: las categorías cambian y los platillos aparecen" role="img">
-                        <!-- Etiquetas flotantes -->
-                        <div class="demo-chip absolute left-4 top-24 z-20 hidden w-44 sm:block lg:left-3" data-demo-chip style="--i:0">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">Actualizado ahora</p>
-                            <p class="mt-1 text-[13px] font-semibold">Alitas (9 pzas)</p>
-                            <p class="mt-0.5 flex items-baseline gap-2"><span class="text-xl font-bold tracking-tight">$129</span><span class="text-xs text-muted line-through">$149</span></p>
-                        </div>
-                        <div class="demo-chip absolute bottom-24 right-4 z-20 hidden items-center gap-2.5 sm:flex lg:right-3" data-demo-chip style="--i:1">
-                            <span class="grid size-8 place-items-center rounded-xl bg-[#25d366] text-white"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43"/></svg></span>
-                            <span class="text-[13px] font-semibold leading-tight">Pedido recibido<span class="block text-[11px] font-normal text-muted">por WhatsApp</span></span>
+                    <!-- Cambias un precio en tu panel y viaja al menú de tus mesas (como en elmenuqr.mx) -->
+                    <div class="scene relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-orange-50 via-orange-100 to-amber-50 px-6 pt-10 sm:block sm:h-[560px] sm:px-8 sm:pt-12" data-scene="price" aria-label="Demostración de El Menú QR: cambias un precio en tu panel y el menú se actualiza al momento" role="img">
+                        <div class="relative z-20 w-full max-w-[250px] rounded-[1.6rem] bg-white p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:absolute sm:bottom-10 sm:left-5 sm:w-[215px] sm:p-4" aria-hidden="true">
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6e6e73]">Tu panel · Editar platillo</p>
+                            <div class="mt-3 flex items-center gap-2.5 rounded-2xl bg-[#f5f5f7] p-2.5">
+                                <img src="/img/menu-qr/demo/alitas.webp" alt="" loading="lazy" width="48" height="48" class="size-10 rounded-xl object-cover">
+                                <div class="min-w-0 flex-1 leading-tight">
+                                    <p class="text-[14px] font-semibold">Alitas (9 pzas)</p>
+                                    <p class="truncate text-[12px] text-[#6e6e73]">Las Botanas · Buffalo, BBQ</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-[13px] font-medium">Precio</p>
+                            <div class="mt-1.5 flex items-center rounded-xl bg-white px-3 py-2 text-base font-semibold tabular-nums ring-2 ring-orange-500/70">
+                                $<span data-scene-input>98</span><span class="scene-caret"></span>
+                            </div>
+                            <div class="mt-4 flex w-full items-center justify-center rounded-2xl bg-[#1d1d1f] py-3 text-[15px] font-semibold text-white" data-scene-button>
+                                Guardar cambios
+                            </div>
                         </div>
 
-                        <div class="phone w-full max-w-[272px] translate-y-6">
-                            <div class="relative h-[600px] overflow-hidden rounded-[2.2rem] bg-[#141414] text-white">
-                                <div class="relative px-5 pb-5 pt-12 text-center">
-                                    <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#7c4a1e_0%,#2a1a10_60%,#141414_100%)]"></div>
-                                    <div class="relative">
-                                        <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-[#f5d48a] text-2xl shadow-lg ring-2 ring-white/20">🍺</span>
-                                        <p class="mt-2 text-lg font-bold tracking-tight">El Rincón Botanero</p>
-                                        <p class="text-[11px] text-white/70">Nos gusta comer y beber.</p>
-                                        <div class="mt-3 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-left text-[11px] text-white/60 ring-1 ring-white/10">
-                                            <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-                                            Buscar platillos
-                                        </div>
-                                    </div>
+                        <div class="phone w-[240px] shrink-0 translate-y-6 sm:ml-auto sm:mr-0 sm:w-[228px]" aria-hidden="true">
+                            <div class="relative h-[500px] overflow-hidden rounded-[2.2rem] bg-[#f5f5f7] text-[#1d1d1f]">
+                                <div class="scene-toast absolute inset-x-2.5 top-10 z-30 flex items-center gap-2 rounded-2xl bg-white/95 px-2.5 py-2 text-[12px] font-semibold shadow-lg ring-1 ring-black/5" data-scene-toast>
+                                    <span class="grid size-6 shrink-0 place-items-center rounded-lg bg-emerald-500 text-white"><svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg></span>
+                                    Menú actualizado
                                 </div>
-                                <div class="mx-4 mb-3 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-700 px-4 py-3">
-                                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">Promoción</p>
-                                    <p class="mt-1 text-sm font-bold">Hamburguesas 2×1 los jueves</p>
+                                <div class="bg-linear-to-br from-orange-500 to-orange-600 px-4 pb-4 pt-20 text-white">
+                                    <p class="text-base font-bold tracking-tight">El Rincón Botanero</p>
+                                    <p class="text-[11px] text-white/80">Las Botanas</p>
                                 </div>
-                                <div class="flex gap-2 overflow-hidden px-4">
-                                    <span class="demo-tab" data-demo-tab>Botanas</span>
-                                    <span class="demo-tab" data-demo-tab>Antojitos</span>
-                                    <span class="demo-tab" data-demo-tab>Bebidas</span>
-                                </div>
-                                <div class="relative mt-3 px-4">
-                                    <div class="space-y-2.5" data-demo-panel>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-orange-400 to-red-600"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Alitas (9 pzas)</span><span class="block truncate text-[11px] text-white/55">Búfalo, BBQ o mango habanero</span></span><b class="text-[13px]">$129</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-yellow-300 to-orange-500"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Papas a la francesa</span><span class="block truncate text-[11px] text-white/55">Con queso y tocino</span></span><b class="text-[13px]">$85</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-lime-300 to-green-600"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Guacamole</span><span class="block truncate text-[11px] text-white/55">Con totopos de la casa</span></span><b class="text-[13px]">$95</b></div>
+                                <div class="space-y-2 px-3 pt-3">
+                                    <div class="flex items-center gap-2 rounded-xl bg-white p-1.5 shadow-xs" data-scene-row>
+                                        <img src="/img/menu-qr/demo/alitas.webp" alt="" loading="lazy" width="48" height="48" class="size-10 rounded-lg object-cover">
+                                        <span class="flex-1 truncate text-[11px] font-semibold">Alitas (9 pzas)</span>
+                                        <span class="pr-1 text-[12px] font-bold tabular-nums" data-scene-target>$89</span>
                                     </div>
-                                    <div class="space-y-2.5" data-demo-panel hidden>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-amber-300 to-amber-700"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Tacos de suadero</span><span class="block truncate text-[11px] text-white/55">Orden de 4, con cebolla y cilantro</span></span><b class="text-[13px]">$90</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-rose-300 to-red-700"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Gringas al pastor</span><span class="block truncate text-[11px] text-white/55">Con piña y salsa verde</span></span><b class="text-[13px]">$110</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-stone-300 to-stone-600"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Quesadillas</span><span class="block truncate text-[11px] text-white/55">Champiñón, flor o chicharrón</span></span><b class="text-[13px]">$75</b></div>
+                                    <div class="flex items-center gap-2 rounded-xl bg-white p-1.5 shadow-xs">
+                                        <img src="/img/menu-qr/demo/boneless.webp" alt="" loading="lazy" width="48" height="48" class="size-10 rounded-lg object-cover">
+                                        <span class="flex-1 truncate text-[11px] font-semibold">Boneless (300gr)</span>
+                                        <span class="pr-1 text-[12px] font-bold tabular-nums">$117</span>
                                     </div>
-                                    <div class="space-y-2.5" data-demo-panel hidden>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-yellow-200 to-amber-500"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Cerveza de barril</span><span class="block truncate text-[11px] text-white/55">Clara u oscura, 500 ml</span></span><b class="text-[13px]">$60</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-red-300 to-red-600"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Michelada</span><span class="block truncate text-[11px] text-white/55">Con clamato y chamoy</span></span><b class="text-[13px]">$75</b></div>
-                                        <div class="demo-dish"><span class="demo-dish-img bg-gradient-to-br from-sky-200 to-cyan-500"></span><span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold">Limonada mineral</span><span class="block truncate text-[11px] text-white/55">Natural o de pepino</span></span><b class="text-[13px]">$45</b></div>
+                                    <div class="flex items-center gap-2 rounded-xl bg-white p-1.5 shadow-xs">
+                                        <img src="/img/menu-qr/demo/nachos.webp" alt="" loading="lazy" width="48" height="48" class="size-10 rounded-lg object-cover">
+                                        <span class="flex-1 truncate text-[11px] font-semibold">Nachos Arrechos</span>
+                                        <span class="pr-1 text-[12px] font-bold tabular-nums">$145</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- El precio que viaja del panel al menú -->
+                        <span class="scene-flyer" data-scene-flyer aria-hidden="true"><span class="grid h-10 place-items-center rounded-full bg-orange-500 px-3.5 text-sm font-bold text-[#1d1d1f] shadow-[0_8px_20px_-6px_rgba(0,0,0,0.45)]">$98</span></span>
                     </div>
                 </article>
 
                 <!-- El Sellito -->
                 <article class="mt-8 grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white p-7 ring-1 ring-hairline sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16" aria-labelledby="sellito-titulo">
-                    <div class="relative isolate order-last flex justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-50 via-violet-100 to-amber-50 px-6 pt-12 sm:px-16 lg:order-first" data-demo="sellito" aria-label="Demostración de El Sellito: la tarjeta se llena de sellos hasta la recompensa" role="img">
-                        <div class="demo-chip absolute bottom-28 left-4 z-20 hidden items-center gap-2.5 sm:flex lg:left-3" data-demo-chip style="--i:0">
-                            <span class="grid size-8 place-items-center rounded-xl bg-[#30d158] text-white"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg></span>
-                            <span class="text-[13px] font-semibold">Cliente frecuente</span>
+                    <!-- Un toque en la caja y el sello llega al celular del cliente (como en elsellito.mx) -->
+                    <div class="scene lp relative isolate order-last flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-50 via-violet-100 to-amber-50 px-6 pt-10 sm:block sm:h-[560px] sm:px-8 sm:pt-12 lg:order-first" data-scene="stamp" aria-label="Demostración de El Sellito: tocas Agregar sello en tu caja y el sello llega a la tarjeta del cliente" role="img">
+                        <div class="relative z-20 w-full max-w-[250px] rounded-[1.6rem] bg-white p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:absolute sm:bottom-10 sm:left-5 sm:w-[215px] sm:p-4" aria-hidden="true">
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-(--muted)">Caja de sellos · El Filo Centro</p>
+                            <div class="mt-3 flex items-center gap-2.5 rounded-2xl bg-(--surface) p-2.5">
+                                <span class="grid size-10 place-items-center rounded-full bg-(--demo) text-sm font-semibold text-white">A</span>
+                                <div class="min-w-0 flex-1 leading-tight">
+                                    <p class="text-[14px] font-semibold">Ana López</p>
+                                    <p class="text-[12px] text-(--muted) tabular-nums"><span data-scene-count>8</span> de 8 sellos</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex w-full items-center justify-center rounded-2xl bg-sellito py-3 text-[15px] font-semibold text-white" data-scene-button>
+                                + Agregar sello
+                            </div>
                         </div>
 
-                        <div class="phone w-full max-w-[272px] translate-y-6">
-                            <div class="relative h-[600px] overflow-hidden rounded-[2.2rem] bg-[#f7f2fb]">
-                                <!-- Aviso de sello nuevo -->
-                                <div class="demo-toast absolute inset-x-3 top-11 z-20 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3 py-2.5 text-[13px] font-semibold text-ink shadow-lg ring-1 ring-black/5" data-demo-toast>
-                                    <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-[#e879f9] text-white">✂︎</span>
-                                    <span data-demo-toast-text>+1 sello · Te faltan 3</span>
-                                </div>
-                                <!-- Tarjeta de sellos -->
-                                <div class="mx-3.5 mt-24 rounded-[1.6rem] bg-[linear-gradient(150deg,#c084fc_0%,#e879f9_55%,#f0abfc_100%)] p-4 text-white shadow-[0_20px_40px_-18px_rgb(162_28_175/0.6)]" data-demo-card>
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="grid size-10 place-items-center rounded-xl bg-[#1c1917] text-[10px] font-bold text-[#e7c983]">MB</span>
-                                        <span class="min-w-0 flex-1"><span class="block text-[15px] font-bold leading-tight">Maison Belle</span><span class="block text-[11px] text-white/75">Cliente de ejemplo</span></span>
-                                        <span class="rounded-full bg-white/25 px-2 py-0.5 text-[11px] font-semibold tabular-nums" data-demo-count>5 / 8</span>
-                                    </div>
-                                    <div class="mt-4 grid grid-cols-4 gap-2.5">
-                                        <span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span><span class="demo-stamp" data-demo-stamp><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></span>
-                                        <span class="demo-stamp demo-gift" data-demo-gift><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 11v9H4v-9M2.5 7h19v4h-19zM12 7v13M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></span>
-                                    </div>
-                                    <div class="mt-4 rounded-xl bg-white/20 px-3 py-2.5">
-                                        <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/75">Recompensa</p>
-                                        <p class="text-[13px] font-semibold">Un tratamiento capilar gratis</p>
-                                    </div>
-                                </div>
-                                <div class="mx-3.5 mt-3 rounded-2xl bg-[#e879f9] py-3 text-center text-[13px] font-semibold text-white shadow-sm">📅 Agendar cita</div>
-                                <div class="mx-3.5 mt-3 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5">
-                                    <span class="grid size-12 shrink-0 grid-cols-4 gap-0.5 rounded-lg p-1 ring-1 ring-black/10" aria-hidden="true">
-                                        <i class="rounded-[1px] bg-ink"></i><i></i><i class="rounded-[1px] bg-ink"></i><i class="rounded-[1px] bg-ink"></i>
-                                        <i></i><i class="rounded-[1px] bg-ink"></i><i></i><i class="rounded-[1px] bg-ink"></i>
-                                        <i class="rounded-[1px] bg-ink"></i><i class="rounded-[1px] bg-ink"></i><i></i><i></i>
-                                        <i class="rounded-[1px] bg-ink"></i><i></i><i class="rounded-[1px] bg-ink"></i><i class="rounded-[1px] bg-ink"></i>
+                        <div class="phone w-[240px] shrink-0 translate-y-6 sm:ml-auto sm:mr-0 sm:w-[228px]" aria-hidden="true">
+                            <div class="relative h-[500px] overflow-hidden rounded-[2.2rem] bg-(--surface)">
+                                <div class="relative z-20 flex items-center justify-between px-[10%] pt-3.5 text-[11px] font-semibold">
+                                    <span>9:41</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="flex items-end gap-[2px]"><i class="block h-1.5 w-[3px] rounded-sm bg-current"></i><i class="block h-2 w-[3px] rounded-sm bg-current"></i><i class="block h-2.5 w-[3px] rounded-sm bg-current"></i></span>
+                                        <span class="ml-1 block h-[10px] w-[20px] rounded-[3px] border border-current p-[1px]"><span class="block h-full w-3/4 rounded-[1px] bg-current"></span></span>
                                     </span>
-                                    <span class="min-w-0 text-ink"><span class="block text-[13px] font-semibold leading-tight">Muestra este código en caja</span><span class="block text-[11px] text-muted">El cajero lo escanea y te da tu sello.</span></span>
+                                </div>
+                                <div class="scene-toast absolute inset-x-2.5 top-10 z-30 flex items-center gap-2 rounded-2xl bg-white/95 px-2.5 py-2 text-[12px] font-semibold shadow-lg ring-1 ring-black/5" data-scene-toast>
+                                    <span class="grid size-6 shrink-0 place-items-center rounded-lg bg-(--reward) text-(--reward-ink)"><svg class="size-3.5" aria-hidden="true"><use href="#lp-icon-gift"></use></svg></span>
+                                    ¡Tarjeta completa!
+                                </div>
+                                <div class="lp-card relative overflow-hidden rounded-[1.6rem] p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] mx-2.5 mt-16" data-scene-card>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20 text-[11px] font-bold tracking-wide">EF</span>
+                                        <div class="min-w-0 flex-1 leading-tight">
+                                            <p class="truncate text-[13px] font-semibold">El Filo</p>
+                                            <p class="truncate text-[11px] opacity-80">Ana</p>
+                                        </div>
+                                        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold tabular-nums"><span data-progress>8</span> / 8</span>
+                                    </div>
+                                    <div class="mt-4 grid grid-cols-4 gap-2">
+                                        <span class="lp-slot is-filled" data-slot="1"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="2"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="3"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="4"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="5"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="6"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="7"><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                        <span class="lp-slot is-filled" data-slot="8" data-fly-target><span class="lp-slot-stamp"><svg aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
+                                    </div>
+                                    <div class="mt-4 rounded-xl bg-white/15 px-3 py-2.5">
+                                        <p class="text-[9px] font-semibold tracking-wider uppercase opacity-75">Recompensa</p>
+                                        <p class="text-[13px] leading-snug font-semibold">Un corte gratis</p>
+                                        <p class="mt-1 text-[11px] opacity-90" data-remaining>¡Tarjeta completa!</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- El sello que viaja de la caja a la tarjeta -->
+                        <span class="scene-flyer" data-scene-flyer aria-hidden="true"><span class="grid size-10 place-items-center rounded-full bg-white text-(--demo) shadow-[0_8px_20px_-6px_rgba(0,0,0,0.45)]"><svg class="size-5" aria-hidden="true"><use href="#lp-icon-scissors"></use></svg></span></span>
                     </div>
                     <div data-reveal>
                         <img src="/img/el-sellito.svg" alt="" width="56" height="56" class="size-14 rounded-2xl shadow-lg shadow-sellito/30">
