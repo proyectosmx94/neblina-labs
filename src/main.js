@@ -254,3 +254,33 @@ if (stampScene) {
         });
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Botones flotantes                                                    */
+/* ------------------------------------------------------------------ */
+// Volver arriba: aparece al bajar más de 800 px.
+const toTop = document.querySelector('[data-to-top]');
+if (toTop) {
+    const update = () => {
+        const hide = window.scrollY <= 800;
+        toTop.toggleAttribute('data-hidden', hide);
+        toTop.inert = hide;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    toTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+}
+
+// WhatsApp flotante: se oculta mientras se ve un botón de WhatsApp de la página, para no repetirlo.
+const fabWhatsapp = document.querySelector('[data-fab-whatsapp]');
+if (fabWhatsapp && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+        fabWhatsapp.toggleAttribute('data-hidden', visible.size > 0);
+        fabWhatsapp.inert = visible.size > 0;
+    });
+    document.querySelectorAll('[data-whatsapp-cta]').forEach((cta) => observer.observe(cta));
+}
