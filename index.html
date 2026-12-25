@@ -27,20 +27,69 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Neblina Labs",
-        "url": "https://neblinalabs.mx/",
-        "logo": "https://neblinalabs.mx/apple-touch-icon.png",
-        "email": "hola@neblinalabs.mx",
-        "telephone": "+52 228 830 3336",
-        "address": { "@type": "PostalAddress", "addressLocality": "Xalapa", "addressRegion": "Veracruz", "addressCountry": "MX" },
-        "areaServed": "MX",
-        "sameAs": [
-            "https://www.facebook.com/profile.php?id=61597863362680",
-            "https://www.instagram.com/neblinalabsmx/",
-            "https://www.tiktok.com/@neblinalabs"
-        ],
-        "description": "Estudio de software para negocios locales: menú digital con QR, tarjeta de lealtad digital, páginas web y desarrollo a la medida."
+        "@graph": [
+            {
+                "@type": "ProfessionalService",
+                "@id": "https://neblinalabs.mx/#negocio",
+                "name": "Neblina Labs",
+                "url": "https://neblinalabs.mx/",
+                "logo": "https://neblinalabs.mx/apple-touch-icon.png",
+                "image": "https://neblinalabs.mx/img/og.jpg",
+                "email": "hola@neblinalabs.mx",
+                "telephone": "+52 228 830 3336",
+                "address": { "@type": "PostalAddress", "addressLocality": "Xalapa", "addressRegion": "Veracruz", "addressCountry": "MX" },
+                "areaServed": { "@type": "Country", "name": "México" },
+                "knowsLanguage": "es-MX",
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61597863362680",
+                    "https://www.instagram.com/neblinalabsmx/",
+                    "https://www.tiktok.com/@neblinalabs"
+                ],
+                "description": "Estudio de software en Xalapa, Veracruz, para negocios locales de todo México: menú digital con QR, tarjeta de lealtad digital, páginas web y desarrollo a la medida.",
+                "makesOffer": [
+                    { "@type": "Offer", "itemOffered": { "@id": "https://neblinalabs.mx/#el-menu-qr" } },
+                    { "@type": "Offer", "itemOffered": { "@id": "https://neblinalabs.mx/#el-sellito" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Páginas web para negocios", "description": "Página rápida y pensada para celular con servicios, fotos, horarios, botón de WhatsApp, mapa y ficha de Google del negocio.", "provider": { "@id": "https://neblinalabs.mx/#negocio" } } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo de software a la medida", "description": "Sistemas web para citas, pedidos, inventarios, cotizaciones o reportes, con panel para el dueño y su equipo.", "provider": { "@id": "https://neblinalabs.mx/#negocio" } } }
+                ]
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://neblinalabs.mx/#el-menu-qr",
+                "name": "El Menú QR",
+                "url": "https://elmenuqr.mx",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "description": "Menú digital con código QR para restaurantes: fotos, precios y promociones que el dueño actualiza desde su celular, y pedidos por WhatsApp.",
+                "offers": { "@type": "Offer", "price": "200", "priceCurrency": "MXN", "description": "$200 al mes, 30 días gratis" },
+                "publisher": { "@id": "https://neblinalabs.mx/#negocio" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://neblinalabs.mx/#el-sellito",
+                "name": "El Sellito",
+                "url": "https://elsellito.mx",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "description": "Tarjeta de lealtad digital para salones, barberías y cafeterías: sellos en el celular sin descargar app, agenda de citas en línea y seguimiento de clientes por WhatsApp.",
+                "offers": { "@type": "Offer", "price": "100", "priceCurrency": "MXN", "description": "$100 al mes, 30 días gratis" },
+                "publisher": { "@id": "https://neblinalabs.mx/#negocio" }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://neblinalabs.mx/#preguntas",
+                "mainEntity": [
+                    { "@type": "Question", "name": "¿Qué es Neblina Labs?", "acceptedAnswer": { "@type": "Answer", "text": "Neblina Labs es un estudio de software en Xalapa, Veracruz, que hace herramientas para negocios locales: El Menú QR (menú digital con código QR para restaurantes), El Sellito (tarjeta de lealtad digital para salones, barberías y cafeterías), páginas web para negocios y sistemas a la medida." } },
+                    { "@type": "Question", "name": "¿Cuánto cuesta el menú digital con QR?", "acceptedAnswer": { "@type": "Answer", "text": "El Menú QR cuesta $200 al mes y tiene 30 días gratis. No necesitas tarjeta para probarlo. Incluye tu menú con fotos, precios y promociones, pedidos por WhatsApp y el código QR listo para imprimir." } },
+                    { "@type": "Question", "name": "¿Cuánto cuesta la tarjeta de lealtad digital?", "acceptedAnswer": { "@type": "Answer", "text": "El Sellito cuesta $100 al mes y tiene 30 días gratis. Incluye la tarjeta de sellos digital, agenda de citas en línea con anticipo opcional y la lista de clientes para ver quién regresa y escribirles por WhatsApp." } },
+                    { "@type": "Question", "name": "¿Mis clientes tienen que descargar una app?", "acceptedAnswer": { "@type": "Answer", "text": "No. El menú se abre al escanear el código QR con la cámara del celular, y la tarjeta de El Sellito funciona desde el navegador, sin descargar ninguna app." } },
+                    { "@type": "Question", "name": "¿Puedo cambiar los precios de mi menú yo mismo?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Cambias fotos, precios y promociones desde tu celular y el menú de tus mesas se actualiza al momento, sin volver a imprimir nada." } },
+                    { "@type": "Question", "name": "¿Solo trabajan con negocios de Xalapa?", "acceptedAnswer": { "@type": "Answer", "text": "No. Estamos en Xalapa, Veracruz, y trabajamos con negocios de todo México. Te atendemos por WhatsApp y por correo." } },
+                    { "@type": "Question", "name": "¿Cuánto cuesta una página web o un sistema a la medida?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de lo que necesite tu negocio. Primero platicamos sin costo y después te mandamos una propuesta por escrito con lo que vamos a hacer, cuánto cuesta y cuándo queda, antes de empezar." } },
+                    { "@type": "Question", "name": "¿Cómo los contacto?", "acceptedAnswer": { "@type": "Answer", "text": "Por WhatsApp al 228 830 3336 o por correo a hola@neblinalabs.mx." } }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -576,6 +625,50 @@
                         <p class="mt-2 text-[15px] leading-relaxed text-muted">Te enseñamos avances, lo ajustamos contigo y te acompañamos cuando ya está en uso.</p>
                     </li>
                 </ol>
+            </div>
+        </section>
+
+        <!-- Preguntas frecuentes (el mismo texto va en el schema FAQPage del <head>) -->
+        <section id="preguntas" class="bg-white px-5 py-24 sm:px-8 sm:py-32" aria-labelledby="preguntas-titulo">
+            <div class="mx-auto max-w-3xl">
+                <div class="text-center" data-reveal>
+                    <p class="eyebrow text-brand">Preguntas frecuentes</p>
+                    <h2 id="preguntas-titulo" class="headline mt-3">Lo que más nos preguntan</h2>
+                </div>
+                <div class="faq mt-14 divide-y divide-hairline border-y border-hairline">
+                    <details>
+                        <summary>¿Qué es Neblina Labs?</summary>
+                        <p>Neblina Labs es un estudio de software en Xalapa, Veracruz, que hace herramientas para negocios locales: El Menú QR (menú digital con código QR para restaurantes), El Sellito (tarjeta de lealtad digital para salones, barberías y cafeterías), páginas web para negocios y sistemas a la medida.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto cuesta el menú digital con QR?</summary>
+                        <p>El Menú QR cuesta $200 al mes y tiene 30 días gratis. No necesitas tarjeta para probarlo. Incluye tu menú con fotos, precios y promociones, pedidos por WhatsApp y el código QR listo para imprimir.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto cuesta la tarjeta de lealtad digital?</summary>
+                        <p>El Sellito cuesta $100 al mes y tiene 30 días gratis. Incluye la tarjeta de sellos digital, agenda de citas en línea con anticipo opcional y la lista de clientes para ver quién regresa y escribirles por WhatsApp.</p>
+                    </details>
+                    <details>
+                        <summary>¿Mis clientes tienen que descargar una app?</summary>
+                        <p>No. El menú se abre al escanear el código QR con la cámara del celular, y la tarjeta de El Sellito funciona desde el navegador, sin descargar ninguna app.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo cambiar los precios de mi menú yo mismo?</summary>
+                        <p>Sí. Cambias fotos, precios y promociones desde tu celular y el menú de tus mesas se actualiza al momento, sin volver a imprimir nada.</p>
+                    </details>
+                    <details>
+                        <summary>¿Solo trabajan con negocios de Xalapa?</summary>
+                        <p>No. Estamos en Xalapa, Veracruz, y trabajamos con negocios de todo México. Te atendemos por WhatsApp y por correo.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto cuesta una página web o un sistema a la medida?</summary>
+                        <p>Depende de lo que necesite tu negocio. Primero platicamos sin costo y después te mandamos una propuesta por escrito con lo que vamos a hacer, cuánto cuesta y cuándo queda, antes de empezar.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo los contacto?</summary>
+                        <p>Por WhatsApp al 228 830 3336 o por correo a hola@neblinalabs.mx.</p>
+                    </details>
+                </div>
             </div>
         </section>
 

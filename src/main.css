@@ -137,6 +137,29 @@
         @apply mt-0.5 size-5 shrink-0;
     }
 
+    /* Preguntas frecuentes */
+    .faq summary {
+        @apply flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold tracking-[-0.015em] text-ink;
+    }
+
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq summary::after {
+        content: "+";
+        @apply grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-xl font-normal text-brand;
+        transition: transform 200ms var(--ease-out-soft);
+    }
+
+    .faq details[open] summary::after {
+        transform: rotate(45deg);
+    }
+
+    .faq details p {
+        @apply -mt-2 pb-6 pr-14 text-[15px] leading-relaxed text-muted;
+    }
+
     /* Menú superior translúcido: el contenido pasa por debajo */
     .site-nav {
         transition: background-color 240ms ease, box-shadow 240ms ease, color 240ms ease;

@@ -1,0 +1,32 @@
+# Neblina Labs
+
+> Estudio de software en Xalapa, Veracruz (México) que hace herramientas para negocios locales de todo México: un menú digital con código QR para restaurantes (El Menú QR), una tarjeta de lealtad digital para salones, barberías y cafeterías (El Sellito), páginas web para negocios y sistemas a la medida.
+
+- Ubicación: Xalapa, Veracruz, México. Atiende negocios de todo México.
+- Contacto: WhatsApp +52 228 830 3336 · hola@neblinalabs.mx
+- Atención directa de una persona por WhatsApp.
+- Cada producto tiene 30 días gratis y no pide tarjeta para probarlo.
+
+## Productos
+
+- [El Menú QR](https://elmenuqr.mx): menú digital con código QR para restaurantes. Cuesta $200 MXN al mes, con 30 días gratis. El dueño cambia fotos, precios y promociones desde su celular y el menú se actualiza al momento. Los clientes piden por WhatsApp desde el menú. Incluye el código QR listo para imprimir. No requiere app. [Menú de ejemplo](https://elmenuqr.mx/menu/demo)
+- [El Sellito](https://elsellito.mx): tarjeta de lealtad digital (tarjeta de sellos) para salones de belleza, barberías y cafeterías. Cuesta $100 MXN al mes, con 30 días gratis. Los clientes juntan sellos en su celular sin descargar ninguna app. Incluye agenda de citas en línea con anticipo opcional y una lista de clientes para ver quién regresa, quién dejó de venir y escribirles por WhatsApp. [Tarjeta de ejemplo](https://elsellito.mx/s/maison-belle)
+
+## Servicios
+
+- Páginas web para negocios: páginas rápidas, diseñadas primero para celular, con servicios, fotos, horarios, botón de WhatsApp, mapa y ficha de Google. Precio según el proyecto.
+- Desarrollo de software a la medida: sistemas web para citas, pedidos, inventarios, cotizaciones o reportes, conectados con las herramientas que el negocio ya usa. Precio según el proyecto.
+
+## Cómo trabaja
+
+1. Una primera plática sin costo sobre cómo funciona el negocio.
+2. Una propuesta por escrito con alcance, precio y fecha de entrega antes de empezar.
+3. Avances que el cliente revisa, ajustes y acompañamiento después de la entrega.
+
+## Enlaces
+
+- [Sitio](https://neblinalabs.mx/)
+- [Preguntas frecuentes](https://neblinalabs.mx/#preguntas)
+- [Facebook](https://www.facebook.com/profile.php?id=61597863362680)
+- [Instagram](https://www.instagram.com/neblinalabsmx/)
+- [TikTok](https://www.tiktok.com/@neblinalabs)
